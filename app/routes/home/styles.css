@@ -1,0 +1,36 @@
+
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: baseline;
+}
+
+nav div {
+  /* outline: 2px solid green; */
+}
+
+.nav-favicon-container {
+  display: flex;
+  justify-content: left;
+  gap: 2vw;
+}
+
+.nav-links-container {
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+}
+
+.nav-user-container {
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-user-container button {
+  margin: 0;
+  padding: 5px;
+  height: fit-content;
+}
