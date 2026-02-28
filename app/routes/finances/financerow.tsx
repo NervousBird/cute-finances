@@ -1,7 +1,14 @@
+import { useState, useEffect } from "react"
+import type { FinanceObject } from "../../types/finances"
 
+type Props = {
+  finance: FinanceObject
+}
 
+export default function FinanceRow({ finance }: Props) {
 
-export default function FinanceRow() {
+  // convert prop into new type for the actual and difference values
+  //
 
   return (
     <section>
@@ -11,14 +18,14 @@ export default function FinanceRow() {
           <input
             className="name"
             name="name"
-            value={"$"}
+            value={finance.name}
             onChange={() => {}}
             placeholder="name"
           />
           <input
             className="type"
             name="type"
-            value={"$"}
+            value={finance.type}
             onChange={() => {}}
             placeholder="type"
           />
@@ -26,7 +33,7 @@ export default function FinanceRow() {
             className="frequency"
             id="frequency"
             name="frequency"
-            value={"$"}
+            value={finance.frequency}
             onChange={() => {}}
           >
             <option value="daily">daily</option>
@@ -40,7 +47,7 @@ export default function FinanceRow() {
           <input
             className="date"
             name="date"
-            value={"$"}
+            value={"2026-02-28"}
             onChange={() => {}}
             type="date"
             placeholder="starting date"
@@ -48,18 +55,18 @@ export default function FinanceRow() {
           <input
             className="expected"
             name="expected"
-            value={"$"}
+            value={finance.amount}
             onChange={() => {}}
             placeholder="expected"
           />
           <span className="actual">$</span>
           <span className="difference">$</span>
           <input
-            className="notes"
-            name="notes"
-            value={"$"}
+            className="note"
+            name="note"
+            value={finance.note}
             onChange={() => {}}
-            placeholder="notes"
+            placeholder="note"
           />
           {/* <button type="submit">✔</button> */}
         </form>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import fbAuth from "firebase/firebaseConfig"
+import { fbAuth } from "firebase/firebaseConfig"
 import { onAuthStateChanged  } from "firebase/auth";
 import AuthContext from "./authContext"
 

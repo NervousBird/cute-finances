@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router"
 import useAuth from "../context/useauth"
-import fbAuth from "firebase/firebaseConfig"
+import { fbAuth } from "firebase/firebaseConfig"
 
 export default function Logout() {
   const navigate = useNavigate()

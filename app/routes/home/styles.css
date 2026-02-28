@@ -1,5 +1,14 @@
 
 
+/* Home
+ * Nav
+ * Layout */
+
+
+.home-container {
+  text-align: center;
+}
+
 nav {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

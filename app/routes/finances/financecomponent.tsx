@@ -1,27 +1,48 @@
-import { useState } from "react"
+import { useOutletContext } from "react-router"
+import { useState, useEffect } from "react"
 import FinanceRow from './financerow'
+import type { FinanceObject } from "../../types/finances"
 
 type Props = {
   type: string, // handle the type [incomes, expenses, savings] maybe transactions?
-  finance: string[],
+  finances: FinanceObject[] | undefined,
 }
 
-export default function FinanceComponent() {
+export default function FinanceComponent({ type, finances }: Props) {
   const [hidden, setHidden] = useState(true)
+  const { user } = useOutletContext()
+  const [sortedFinances, setSortedFinances] = useState(finances)
+
+  console.log("finances: ", finances)
+  console.log("user: ", user)
+
+  function handleHidden() {
+    setHidden(!hidden)
+  }
+
+  function handleAddFinance() {
+    // check type to find out what to add
+    // add new item to db, and also make sure that is being rendered and found with the sortedFinances state
+  }
 
   // sort finance items
+  useEffect(() => {
+    setSortedFinances(finances)
+  }, [finances])
+
 
   return (
     <section className="income-component">
+      {user && user.displayName}
       <div className="topbar">
-        <button className="title" onClick={() => {}}>
-          <h3>Incomes</h3>
+        <button className="title" onClick={handleHidden}>
+          <h3>{type}</h3>
           {hidden && <i className="bi bi-caret-up-fill" />}
           {!hidden  && <i className="bi bi-caret-down-fill" />}
         </button>
         <div className="search">
-          <label htmlFor="search">Search:</label>
-          <input id="search" type="text" name="search" value={""} onChange={() => {}} />
+          <label htmlFor={`${type}-search`}>Search:</label>
+          <input id={`${type}-search`} type="text" name="search" value={""} onChange={() => {}} />
         </div>
       </div>
 
@@ -36,14 +57,13 @@ export default function FinanceComponent() {
         <button name="notes" className="notes" onClick={() => {}}>Notes</button>
       </span>
 
-      {/* {filteredIncomes && filteredIncomes.map(income => */}
-      {/*     <div key={income.id} className={hidden === true ? "income-row hidden" : "income-row"}> */}
-      {/*       <IncomeRow incomes={income} transactions={transactions} handleActualDifference={handleActualDifference} /> */}
-      {/*       <button onClick={() => handleRemoveIncome(income)}>X</button> */}
-      {/*     </div> */}
-      {/* )} */}
-
-      <FinanceRow />
+      {sortedFinances && sortedFinances.map(finance =>
+          <div key={finance.uid} className={hidden === true ? "finance-row hidden" : "finance-row"}>
+            {/* NOTE: I was using a function prop to handle something in my previous version, figure out if that is needed anymore */}
+            <FinanceRow finance={finance} />
+            {/* <button onClick={() => {}}>X</button> */}
+          </div>
+      )}
 
       <button onClick={() => {}}>+</button>
     </section>

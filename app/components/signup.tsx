@@ -1,5 +1,5 @@
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth"
-import fbAuth from "firebase/firebaseConfig"
+import { fbAuth } from "firebase/firebaseConfig"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 
