@@ -1,16 +1,16 @@
 
-type TimeStamp = {
-  nanoseconds: number
-  seconds: number
+export type DateRange = {
+  startDate: string
+  endDate: string
 }
 
 export interface FinanceObject {
   name: string
   type: string
   frequency: string
-  date: Date
+  date: string
   amount: number
-  note: string
+  notes: string
   uid: string
 }
 

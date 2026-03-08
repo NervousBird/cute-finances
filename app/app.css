@@ -1,28 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Chango&family=Delius&family=Fira+Code:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sono:wght,MONO@200..800,1&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Yellowtail&display=swap');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
 
 
 :root {
-  font-family: sans-serif;
-
   color: white;
   background: black;
 
-  --font-main: sans-serif;
-  --font-title: sans-serif;
+  --font-main: "Montserrat";
+  --font-title: "Montserrat";
 
-  --color-font: #222;
-  --color-background: #fff;
+  --font-size: 12px;
+  --font-title-size: 14px;
+  --font-main-weight: 500;
+  --font-title-weight: 700;
 
+  --border-button: 10px;
+  --border-element: 10px;
 
+  --color-font: #232222;
+  --color-font-highlight: #ff222222;
+
+  --color-background-main1: #eeeeff;
+  --color-background-main2: #ccccee;
+
+  --color-background1: #a55;
+  --color-background1-light: #a66;
+  --color-background1-dark: #a44;
+
+  --color-background2: #4a4;
+  --color-background2-light: #5a5;
+  --color-background2-dark: #3a3;
+
+  --color-background3: #8b8;
+  --color-background3-light: #9c9;
+  --color-background3-dark: #696;
+
+  --color-background4: #666;
+  --color-background4-light: #666;
+  --color-background4-dark: #555;
+
+  --color-color1: #a55;
+  --color-color1-light: #a66;
+  --color-color1-dark: #a44;
+
+  --color-color2: #4a4;
+  --color-color2-light: #5a5;
+  --color-color2-dark: #3a3;
+
+  --color-color3: #8b8;
+  --color-color3-light: #9c9;
+  --color-color3-dark: #696;
+
+  --color-color4: #666;
+  --color-color4-light: #666;
+  --color-color4-dark: #555;
+
+  --color-button1: #a77;
+  --color-button1-light: #888;
+  --color-button1-dark: #666;
+
+  --color-button2: #777;
+  --color-button2-light: #888;
+  --color-button2-dark: #666;
+
+  --color-button3: #777;
+  --color-button3-light: #888;
+  --color-button3-dark: #666;
+
+  --color-button4: #aaa;
+  --color-button4-light: #bbb;
+  --color-button4-dark: #888;
+
+  background: var(--color-background-main1);
 }
 
 body {
-  margin: 20px;
+  font-family: var(--font-main);
+  font-size: var(--font-size);
+  font-weight: var(--font-main-weight);
+  color: var(--color-font);
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, label {
+  font-size: var(--font-title-size);
+  font-family: var(--font-title);
+  font-weight: var(--font-title-weight) !important;
+}
+
+h1 {
+  font-size: calc(var(--font-title-size) * 2);
+}
+
+h2 {
+  font-size: calc(var(--font-title-size) * 1.6);
+}
+
+h3 {
+  font-size: calc(var(--font-title-size) * 1.4);
+}
+
+h4 {
+  font-size: calc(var(--font-title-size) * 1.2);
+}
+
+h5, label {
+  font-size: calc(var(--font-title-size) * 1);
+}
+
+h6 {
+  font-size: calc(var(--font-title-size) * 0.8);
 }
 
 a {
   color: white;
 }
 
+button,
+input,
+select,
+option {
+  font-family: var(--font-main);
+  font-weight: var(--font-main-weight);
+  border: none;
+  background: var(--color-background2);
+  color: var(--color-font);
+  border-radius: var(--border-button);
+  transition: all .2s ease;
+}
+
+button:hover {
+  color: var(--color-font-highlight);
+  cursor: pointer;
+  transition: all .2s ease;
+}
 
 .welcome-container {
   text-align: center;

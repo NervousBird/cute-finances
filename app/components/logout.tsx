@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router"
 import useAuth from "../context/useauth"
 import { fbAuth } from "firebase/firebaseConfig"
+import "./styles.css"
 
 export default function Logout() {
   const navigate = useNavigate()
@@ -21,6 +22,8 @@ export default function Logout() {
   }
 
   return (
-  <button onClick={handleLogout}>Logout</button>
+    <div className="logout-container">
+      <button className="logout-button" onClick={handleLogout}>Logout</button>
+    </div>
   )
 }
