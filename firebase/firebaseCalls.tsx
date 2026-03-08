@@ -1,56 +1,115 @@
-import { getFirestore, collection, doc, query, setDoc, addDoc, getDoc, getDocs, updateDoc, Timestamp } from "firebase/firestore"
+import { collection, doc, setDoc, addDoc, getDoc, getDocs, deleteDoc, deleteField, updateDoc } from "firebase/firestore"
+import type { FinanceObject } from "~/types/finances"
+import type { User } from "~/types/user"
+
 import { db } from "firebase/firebaseConfig"
 
-// move all this to another file
+/*
+ *   NOTE: using doc.id, set the STATE in the app to be the id of the finance object grabbed from the database.
+ *   this way we can store that and use it as a reference to do edits.
+ * */
 
-export const getIncome = async () => {
-  const docRef = doc(db, "incomes", "test")
-  const docSnap = await getDoc(docRef)
-  if(docSnap.exists()) {
-    return docSnap.data()
-  }
-
-}
-
-export const getIncomes = async () => {
-  const docSnap = await getDocs(collection(db, "incomes"))
+export const getUserFinances = async (uid: string, type: string) => {
+  const docSnap = await getDocs(collection(db, `finances/${uid}/${type}`))
+  const results = [] as FinanceObject[]
   docSnap.forEach((doc) => {
-    console.log(doc.data())
-  })
-}
-
-export const uploadIncome = async (newName: string) => {
-  const docRef = doc(db, "incomes", "test")
-  let result = await updateDoc(docRef, {
-    name: newName
-  })
-}
-
-// replace "incomes" with the user uuid or something unique to them
-// can have several layers of collection (uuid/incomes/income/data)
-
-// uuid or email??
-export const getUserIncomes = async (uuid: string) => {
-  const docSnap = await getDocs(collection(db, `finances/${uuid}/incomes`))
-  const results = []
-  docSnap.forEach((doc) => {
-    // need to make sure the objects on the front end HAVE THE ID
-    const data = {...doc.data(), id: doc.id }
+    const data = {...doc.data(), uid: doc.id } as FinanceObject
     results.push(data)
   })
   return results
 }
 
-export const addIncome = async (uid: string) => {
+//  TODO: implement get single finance item (so that I can call only a single finance, and plug that into the states holding the information instead of fetching (pretty much) everything)
+//  Test This:
+export const getUserFinance = async (uid: string, type: string, financeuid: string) => {
+  const docSnap = await getDoc(doc(db, `finances/${uid}/${type}/${financeuid}`))
+  return docSnap.data()
+}
+
+export const addFinance = async (uid: string, type: string, data: FinanceObject) => {
   try {
-    const docRef = await addDoc(collection(db, `finances/${uid}/incomes`), {
-      name: "test",
-      amount: 0,
-      other: "thingy",
-    })
+    const docRef = doc(collection(db, `finances/${uid}/${type}`))
+    await setDoc(docRef, {
+        uid: docRef.id,
+        name: data.name,
+        type: data.type,
+        date: data.date,
+        frequency: data.frequency,
+        amount: data.amount,
+        notes: data.notes,
+      }
+    )
     console.log("Document writtern with ID: ", docRef.id)
-    console.log(docRef)
+    return docRef.id
   } catch(error) {
     console.error("Error adding document: ", error)
+  }
+}
+
+export const updateFinance = async (uid: string, type: string, document: string, data: FinanceObject) => {
+  try {
+    await setDoc(doc(db, `finances/${uid}/${type}`, document), {
+      name: data.name,
+      type: data.type,
+      frequency: data.frequency,
+      date: data.date,
+      amount: data.amount,
+      notes: data.notes,
+    })
+  } catch(error) {
+    console.error("Error updating document: ", error)
+  }
+}
+
+export const removeFinance = async (uid: string, type: string, document: string) => {
+  try {
+    const docRef = doc(db, `finances/${uid}/${type}`, document)
+    await updateDoc(docRef, {
+      uid: deleteField(),
+      name: deleteField(),
+      type: deleteField(),
+      frequency: deleteField(),
+      date: deleteField(),
+      amount: deleteField(),
+      notes: deleteField(),
+    })
+    await deleteDoc(doc(db, `finances/${uid}/${type}`, document))
+    return docRef.id
+  } catch(error) {
+    console.error("Error removing document: ", error)
+  }
+}
+
+export const addUserSettings = async (uid: string, data: User): Promise<string> => {
+  try {
+    const docRef = doc(collection(db, `finances/${uid}/settings`))
+    await setDoc(docRef, {...data, id: docRef.id})
+    console.log(docRef)
+    return docRef.id
+  } catch (error) {
+    console.error("Error removing document: ", error)
+    return "error"
+  }
+}
+
+export const updateUserSettings = async (uid: string, document: string, data: User) => {
+  try {
+    await setDoc(doc(db, `finances/${uid}/settings`, document), data)
+  } catch (error) {
+    console.error("Error removing document: ", error)
+  }
+}
+
+export const getUserSettings = async (uid: string): Promise<User> => {
+  try {
+    const docSnap = await getDocs(collection(db, `finances/${uid}/settings/`))
+    let results = {} as User
+    docSnap.forEach((doc) => {
+      results = {...doc.data(), id: doc.id}
+    })
+    return results
+  } catch (error) {
+    console.error("Error removing document: ", error)
+    return {} as User
   }
 }

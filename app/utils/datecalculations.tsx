@@ -24,7 +24,7 @@ export function getMonthAsWord(dateRange: DateRange): string[] {
   }
 
   //  NOTE: could also make a set to remove duplicate and then just a map function on the front end to remove checking
-  return Object.values(dateMonths)
+  return [...new Set(Object.values(dateMonths))]
 }
 
 // Used for navigating by dates, returns date as string based on monthly (first to last of month) or custom (any day in the month)
@@ -88,6 +88,7 @@ export function getDatesToAdd(
   frequency: string,
 ): string[] {
   let datesArray
+  console.log(dateRange, frequency)
 
   switch (frequency) {
     case 'daily':
@@ -122,7 +123,7 @@ export function getDatesToAdd(
 // Return array of dates between the start date by the number of days
 function getDatesByDay(dateRange: DateRange, days: number): string[] {
   const datesArray = [dateRange.startDate]
-  const { [0]: year, [1]: month, [2]: day } = dateRange.startDate.split('-')
+  const [year, month, day] = dateRange.startDate.split('-')
 
   const endDate = new Date(dateRange.endDate)
   let currentDate = new Date(dateRange.startDate)
@@ -130,21 +131,16 @@ function getDatesByDay(dateRange: DateRange, days: number): string[] {
   let currentDay = Number(day)
   let currentYear = Number(year)
 
-  // Loop here
   while (currentDate < endDate) {
     const finalDay = new Date(Number(currentYear), Number(currentMonth), 0).getDate()
     const nextMonth = currentMonth + 1
     let nextDay = currentDay + days
 
-    // Check if date is above the range... i.e 31st Feb?????? why is this not automatic with the Date Object?
-
-    // Check if day switches over to next month
     if (nextDay > finalDay) {
       nextDay = nextDay - finalDay
       currentMonth = nextMonth
       const newMonth = padDate(currentMonth)
 
-      // BREAK if the month is over 12
       if (Number(newMonth) > 12) {
         break
       }
@@ -153,7 +149,6 @@ function getDatesByDay(dateRange: DateRange, days: number): string[] {
     } else {
       datesArray.push(`${year}-${padDate(currentMonth)}-${padDate(nextDay)}`)
     }
-    // Make sure current date is set to the last item in the array
     currentDate = new Date(datesArray[datesArray.length - 1])
     currentDay = nextDay
   }
@@ -161,7 +156,6 @@ function getDatesByDay(dateRange: DateRange, days: number): string[] {
   const finalDate = new Date(
     datesArray[datesArray.length - 1].split('-').reverse().join('-'),
   )
-  // Check if last date is over the range
   if (finalDate > endDate) {
     datesArray.pop()
   }
@@ -172,7 +166,7 @@ function getDatesByDay(dateRange: DateRange, days: number): string[] {
 // Return array of dates between the start date by the number of months
 function getDatesByMonth(dateRange: DateRange, months: number): string[] {
   const datesArray = [dateRange.startDate]
-  const { [0]: year, [1]: month, [2]: day } = dateRange.startDate.split('-')
+  const [year, month, day] = dateRange.startDate.split('-')
 
   const endDate = new Date(dateRange.endDate)
   const currentDay = Number(day)
@@ -180,20 +174,16 @@ function getDatesByMonth(dateRange: DateRange, months: number): string[] {
   let currentDate = new Date(dateRange.startDate)
   let currentMonth = Number(month)
 
-  // Loop here
   while (currentDate < endDate) {
-    // Increase month, check year
     const nextMonth = currentMonth + months
 
     if (Number(currentMonth) > 12) {
       break
     }
 
-    // get the max amount of days
     const finalDay = new Date(Number(year), nextMonth, 0).getDate()
 
     if (currentDay > finalDay) {
-      // Set day to final of the month (then continue with setting it as the original?)
       datesArray.push(`${year}-${padDate(currentMonth)}-${padDate(finalDay)}`)
     } else {
       datesArray.push(`${year}-${padDate(currentMonth)}-${padDate(currentDay)}`)

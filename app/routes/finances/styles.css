@@ -1,2 +1,316 @@
 
+.finance-component {
+  max-width: 1280px;
+  justify-self: center;
+}
 
+.topbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  margin: 5px 0px;
+}
+
+.topbar button {
+  width: 200px;
+  border-radius: var(--border-button);
+}
+
+.title {
+  background: var(--color-color1);
+  justify-self: center;
+  width: fit-content;
+  padding: 5px;
+  border: none;
+  border-radius: var(--border-button);
+}
+
+.title.incomes {
+  background: var(--color-color3);
+}
+
+.title.expenses {
+  background: var(--color-color1);
+}
+
+.title.savings {
+  background: var(--color-color2);
+}
+
+.title.transactions {
+  background: var(--color-color4);
+}
+
+h3 {
+  margin: 0;
+}
+
+.search {
+  align-self: end;
+  justify-self: right;
+}
+.search input {
+  height: 20px;
+}
+
+.table-header-transaction,
+.table-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr) 1.5fr auto;
+  align-items: center;
+  padding: 3px 0;
+  gap: 5px;
+  width: 100%;
+}
+
+.table-header-transaction button,
+.table-header button {
+  font-size: calc(var(--font-size) * 1.2);
+  background: var(--color-button4);
+  padding: 3px;
+  border: none;
+  border-radius: var(--border-button);
+  transition: color .2s ease;
+}
+
+.table-header-transaction button:hover,
+.table-header button:hover {
+  color: var(--color-font-highlight);
+  transition: color .2s ease;
+}
+
+.table-header-transaction {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.5fr auto;
+}
+
+.close {
+  width: 20px;
+}
+
+.finance-rows-container {
+  border-radius: var(--border-element);
+  padding: 5px;
+}
+
+.finance-rows-container.incomes {
+  background: var(--color-color3);
+}
+
+.finance-rows-container.expenses {
+  background: var(--color-color1);
+}
+
+.finance-rows-container.savings {
+  background: var(--color-color2);
+}
+
+.finance-rows-container.transactions {
+  background: var(--color-color4);
+}
+
+.finance-row {
+  height: calc(var(--font-size) * 1.8);
+  transition: height .4s ease;
+}
+
+.finance-row.hidden {
+  height: 0px;
+  overflow: hidden;
+  transition: height .4s ease;
+}
+
+.transaction-row-form,
+.finance-row-form {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr) 1.5fr auto;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.transaction-row-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.5fr auto;
+}
+
+.notes.row-input {
+  min-width: 100%;
+  text-align: left;
+}
+
+.row-input {
+  background: transparent;
+  min-width: 0%;
+  margin: 0;
+  padding: 0 3px;
+}
+
+.row-input {
+  outline: none;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.amount,
+.actual,
+.difference {
+  text-align: right;
+}
+
+.submit-button {
+  height: calc(var(--font-size) * 1.6);
+  width: calc(var(--font-size) * 1.6);
+  background: var(--color-button3);
+  padding: 0;
+  margin: 0;
+  position:absolute;
+  justify-self: right;
+  margin-right: calc(calc(var(--font-size) * 2) * -1);
+  border: none;
+  border-radius: var(--border-button);
+}
+.submit-button i {
+  pointer-events: none;
+}
+.submit-button:hover {
+  color: var(--color-font-highlight);
+  background: var(--color-button3-dark);
+  transition:
+    color .2s ease,
+    background .2s ease;
+}
+
+.delete-button {
+  height: calc(var(--font-size) * 1.6);
+  width: calc(var(--font-size) * 1.6);
+  background: var(--color-button1);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--border-button);
+  transition:
+    color .2s ease,
+    background .2s ease;
+}
+.delete-button i {
+  pointer-events: none;
+}
+.delete-button:hover {
+  color: var(--color-font-highlight);
+  background: var(--color-button1-dark);
+  transition:
+    color .2s ease,
+    background .2s ease;
+}
+
+.warning {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: calc(var(--font-size) * 1.5);
+  color: var(--color-button1);
+  padding: 0;
+  margin: 0;
+  position: absolute;
+  border-radius: var(--border-button);
+  margin-left: calc(calc(var(--font-size) * 2) * -1);
+}
+
+.recurringForm-container {
+  margin-bottom: calc(var(--font-size) * 6);
+}
+
+.recurringForm-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.recurringForm {
+  display: grid;
+  grid-template-columns: repeat(8, .7fr);
+  align-self: center;
+  width: fit-content;
+  height: calc(var(--font-size) * 7);
+  overflow: hidden;
+  transition: height .4s ease;
+  background: var(--color-background4);
+  padding: 5px;
+  border-radius: var(--border-element);
+}
+
+.recurringForm.hidden {
+  height: 0;
+  transition: height .4s ease;
+}
+
+.warning-popup-container {
+  display: flex;
+  justify-self: center;
+  justify-content: center;
+  text-align: center;
+  width: 300px;
+}
+
+.warning-container {
+  font-size: var(--font-size);
+  position: absolute;
+  text-align: center;
+  transition: color .1s ease;
+}
+
+.warning-container.hidden {
+  color: transparent;
+  transition: color 1s ease;
+}
+
+.recurring-button {
+  background: var(--color-button4);
+  border: none;
+  border-radius: var(--border-button);
+  padding: 5px;
+  margin: 5px;
+  width: auto;
+  align-self: center;
+  border-radius: var(--border-button);
+}
+
+.recurring-button:focus {
+  outline: none;
+}
+
+.recurringForm span {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  width: auto;
+  margin-top: var(--font-size);
+}
+
+.recurringForm span label {
+  font-size: calc(var(--font-size) * 1.2);
+  white-space: nowrap;
+  padding: 0 10px;
+  min-width: fit-content;
+  max-width: 100%;
+}
+
+.recurring-input {
+  font-size: calc(var(--font-size) * 1.2);
+  background: var(--background3);
+  height: 100%;
+  margin: 0;
+  min-width: 0%;
+}
+
+.recurring-input[type="date"] {
+  min-width: fit-content;
+}
+
+.recurring-button-container {
+
+}

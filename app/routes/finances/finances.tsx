@@ -1,37 +1,133 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { useOutletContext } from "react-router"
 import FinanceComponent from "./financecomponent"
-import type { FinanceObject } from "../../types/finances"
+import TransactionComponent from "./transactioncomponent"
+import ReccuringForm from "./recurringfinance"
+import type { FinanceObject, Finance } from "../../types/finances"
+import { isDateBetween } from "../../utils/datecalculations"
+import { calculateActualValue } from "../../utils/financecalculations"
 import "./styles.css"
 
-//  NOTE: perhaps have a loading function or something that will appear instead of the below function WHILE waiting for the user and incomes etc??
-
 export default function Finances() {
-  const { user, incomes } = useOutletContext()
+  const { user, dateRange, incomesData, expensesData, savingsData, transactionsData } = useOutletContext()
 
-  const [incomeArray, setIncomeArray] = useState<FinanceObject[]>()
+  const incomes = useMemo((): Finance[] => {
+    if(incomesData && transactionsData) {
+      const tempData = incomesData.filter((income: FinanceObject) => isDateBetween(income.date, dateRange))
+      const tempArray: Finance[] = []
 
-  useEffect(() => {
-    setIncomeArray(incomes)
-  }, [incomes])
+      tempData.forEach((finance: FinanceObject) => {
+        const financeType = {
+          uid: finance.uid,
+          name: finance.name,
+          type: finance.type,
+          frequency: finance.frequency,
+          date: finance.date,
+          amount: finance.amount,
+          actual: calculateActualValue(finance, transactionsData),
+          difference: calculateActualValue(finance, transactionsData) - finance.amount,
+          notes: finance.notes,
+        }
+        tempArray.push(financeType)
+      })
+      return tempArray
+    }
+    return [] as Finance[]
+  }, [incomesData, transactionsData, dateRange])
 
-  // useContext here for all the items, then can be passed down as states for re-rendering?
-  // remember to filter the finances through the dates
+  const expenses = useMemo((): Finance[] => {
+    if(expensesData) {
+      const tempData = expensesData.filter((expense: FinanceObject) => isDateBetween(expense.date, dateRange))
+      const tempArray: Finance[] = []
+
+      tempData.forEach((finance: FinanceObject) => {
+        const financeType = {
+          uid: finance.uid,
+          name: finance.name,
+          type: finance.type,
+          frequency: finance.frequency,
+          date: finance.date,
+          amount: finance.amount,
+          actual: calculateActualValue(finance, transactionsData),
+          difference: finance.amount - calculateActualValue(finance, transactionsData),
+          notes: finance.notes,
+        }
+        tempArray.push(financeType)
+      })
+      return tempArray
+    }
+    return [] as Finance[]
+  }, [expensesData, dateRange])
+
+  const savings= useMemo((): Finance[] => {
+    if(savingsData) {
+      const tempData = savingsData.filter((saving: FinanceObject) => isDateBetween(saving.date, dateRange))
+      const tempArray: Finance[] = []
+
+      tempData.forEach((finance: FinanceObject) => {
+        const financeType = {
+          uid: finance.uid,
+          name: finance.name,
+          type: finance.type,
+          frequency: finance.frequency,
+          date: finance.date,
+          amount: finance.amount,
+          actual: calculateActualValue(finance, transactionsData),
+          difference: calculateActualValue(finance, transactionsData) - finance.amount,
+          notes: finance.notes,
+        }
+        tempArray.push(financeType)
+      })
+      return tempArray
+    }
+    return [] as Finance[]
+  }, [savingsData, dateRange])
+
+  const transactions = useMemo((): Finance[] => {
+    if(transactionsData) {
+      return transactionsData.filter((transaction: FinanceObject) => isDateBetween(transaction.date, dateRange))
+    }
+    return [] as Finance[]
+  }, [transactionsData, dateRange])
 
   return (
     <section>
-      <h2>Hi from finances</h2>
-      <p>This is where all the finances will be displayed, that can be added, removed, or edited.</p>
+      <ReccuringForm incomes={incomes} expenses={expenses} savings={savings} />
       <section>
-        <p>Table for incomes</p>
-
-        <FinanceComponent type={"Incomes"} finances={incomeArray} />
-
-        <FinanceComponent type={"Expenses"} finances={incomeArray} />
-
-        <p>Table for expenses</p>
-        <p>Table for savings</p>
-        <p>Table for transactions</p>
+        {!incomes && <h2>Loading Incomes ...</h2>}
+        {incomes && transactions &&
+          <FinanceComponent
+            type={"Incomes"}
+            dates={dateRange}
+            finances={incomes}
+            transactions={transactions}
+          />}
+        {!expenses && <h2>Loading Expenses...</h2>}
+        {expenses && transactions &&
+          <FinanceComponent
+            type={"Expenses"}
+            dates={dateRange}
+            finances={expenses}
+            transactions={transactions}
+          />}
+        {!savings && <h2>Loading Savings...</h2>}
+        {savings && transactions &&
+          <FinanceComponent
+            type={"Savings"}
+            dates={dateRange}
+            finances={savings}
+            transactions={transactions}
+          />}
+        {!transactions && <h2>Loading Transactions...</h2>}
+        {transactionsData && transactions &&
+          <TransactionComponent
+            type={"Transactions"}
+            dates={dateRange}
+            incomes={incomes}
+            expenses={expenses}
+            savings={savings}
+            transactions={transactions}
+          />}
       </section>
     </section>
   )

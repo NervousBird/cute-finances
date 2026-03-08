@@ -1,71 +1,166 @@
 import { useOutletContext } from "react-router"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import FinanceRow from './financerow'
-import type { FinanceObject } from "../../types/finances"
+import { addFinance, removeFinance } from "firebase/firebaseCalls"
+import type { FinanceObject, Finance } from "../../types/finances"
 
 type Props = {
-  type: string, // handle the type [incomes, expenses, savings] maybe transactions?
-  finances: FinanceObject[] | undefined,
+  type: string,
+  dates: { startDate: string, endDate: string }
+  finances: Finance[],
+  transactions: FinanceObject[]
 }
 
-export default function FinanceComponent({ type, finances }: Props) {
-  const [hidden, setHidden] = useState(true)
+export default function FinanceComponent({ type, finances, dates, transactions }: Props) {
   const { user } = useOutletContext()
-  const [sortedFinances, setSortedFinances] = useState(finances)
-
-  console.log("finances: ", finances)
-  console.log("user: ", user)
+  const [hidden, setHidden] = useState(false)
+  const [sortedFinances, setSortedFinances] = useState<Finance[]>(finances)
+  const [filterToggle, setFilterToggle] = useState(true)
+  const defaultList = useRef(finances.map(finance => {
+    return {...finance, actual: 0, difference: 0}
+  }))
 
   function handleHidden() {
     setHidden(!hidden)
   }
 
-  function handleAddFinance() {
-    // check type to find out what to add
-    // add new item to db, and also make sure that is being rendered and found with the sortedFinances state
+  async function handleAddFinance() {
+    const data = {
+      uid: "",
+      name: "",
+      type: "",
+      frequency: "weekly",
+      date: new Date().toISOString().slice(0,10),
+      amount: 0,
+      notes: "",
+    }
+    const results = await addFinance(user.uid, type.toLowerCase(), data)
+    if(results) {
+      const tempFinance = {...data, uid: results, actual: 0, difference: 0}
+      const tempArray = [...sortedFinances]
+      tempArray.push(tempFinance)
+      setSortedFinances(tempArray)
+    }
   }
 
-  // sort finance items
-  useEffect(() => {
-    setSortedFinances(finances)
-  }, [finances])
+  async function handleDelete(finance: FinanceObject): Promise<void> {
+    const results = await removeFinance(user.uid, type.toLowerCase(), finance.uid)
+    if(results) {
+      const tempArray = [...sortedFinances].filter(finance => finance.uid !== results)
+      setSortedFinances(tempArray)
+    }
+  }
 
+  function handleActualDifference(financeData: Finance): void {
+    setSortedFinances((prev) => (
+      prev.map(item => {
+        if(item.uid === financeData.uid) {
+          return financeData
+        }
+        return item
+      })
+    ))
+  }
+
+  function handleSortFinances(event: React.MouseEvent<HTMLButtonElement>): void {
+    const { name } = event.target as HTMLButtonElement
+    setFilterToggle(!filterToggle)
+    updateSort(name)
+  }
+
+  const updateSort = (filter: string): void => {
+    switch(filter) {
+      case "name":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return a.name.localeCompare(b.name)})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return b.name.localeCompare(a.name)})])
+        break
+      case "type":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return a.type.localeCompare(b.type)})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return b.type.localeCompare(a.type)})])
+        break
+      case "frequency":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return a.frequency.localeCompare(b.frequency)})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return b.frequency.localeCompare(a.frequency)})])
+        break
+      case "date":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return (Number(new Date(a.date)) - Number(new Date(b.date)))})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return (Number(new Date(b.date)) - Number(new Date(a.date)))})])
+        break
+      case "expected":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return b.amount - a.amount})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return a.amount - b.amount})])
+        break
+      case "actual":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return b.actual - a.actual})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return a.actual - b.actual})])
+        break
+      case "difference":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return b.difference - a.difference})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return a.difference - b.difference})])
+        break
+      case "notes":
+        filterToggle
+          ? setSortedFinances((prev) => [...prev.sort((a, b) => {return a.notes.localeCompare(b.notes)})])
+          : setSortedFinances((prev) => [...prev.sort((a, b) => {return b.notes.localeCompare(a.notes)})])
+        break
+      default:
+        setSortedFinances([...defaultList.current])
+        break
+    }
+  }
+
+  useEffect(() => {
+    if(finances) {
+      setSortedFinances(finances)
+    }
+  }, [finances, dates])
 
   return (
-    <section className="income-component">
-      {user && user.displayName}
+    <section className="finance-component">
       <div className="topbar">
-        <button className="title" onClick={handleHidden}>
+        <span>.</span>
+        <button className={`title ${type.toLowerCase()}`} onClick={handleHidden}>
           <h3>{type}</h3>
           {hidden && <i className="bi bi-caret-up-fill" />}
           {!hidden  && <i className="bi bi-caret-down-fill" />}
         </button>
-        <div className="search">
-          <label htmlFor={`${type}-search`}>Search:</label>
-          <input id={`${type}-search`} type="text" name="search" value={""} onChange={() => {}} />
-        </div>
+        <span>.</span>
       </div>
 
-      <span className='table-header'>
-        <button name="name" className="name" onClick={() => {}}>Name</button>
-        <button name="type" className="type" onClick={() => {}}>type</button>
-        <button name="frequency" className="frequency" onClick={() => {}}>Frequency</button>
-        <button name="date" className="date" onClick={() => {}}>Date</button>
-        <button name="expected" className="expected" onClick={() => {}}>Expected</button>
-        <button name="actual" className="actual" onClick={() => {}}>Actual</button>
-        <button name="difference" className="difference" onClick={() => {}}>Difference</button>
-        <button name="notes" className="notes" onClick={() => {}}>Notes</button>
-      </span>
+      <div className={`finance-rows-container ${type.toLowerCase()}`}>
+        <span className='table-header'>
+          <button name="name" className="name-header" onClick={handleSortFinances}>Names</button>
+          <button name="type" className="type-header" onClick={handleSortFinances}>Types</button>
+          <button name="frequency" className="frequency-header" onClick={handleSortFinances}>Frequency</button>
+          <button name="date" className="date-header" onClick={handleSortFinances}>Dates</button>
+          <button name="expected" className="expected-header" onClick={handleSortFinances}>Expected</button>
+          <button name="actual" className="actual-header" onClick={handleSortFinances}>Actual</button>
+          <button name="difference" className="difference-header" onClick={handleSortFinances}>Differences</button>
+          <button name="notes" className="notes-header" onClick={handleSortFinances}>Notes</button>
+          <span className="close"></span>
+        </span>
 
-      {sortedFinances && sortedFinances.map(finance =>
+        {sortedFinances && sortedFinances.map((finance, idx) =>
           <div key={finance.uid} className={hidden === true ? "finance-row hidden" : "finance-row"}>
-            {/* NOTE: I was using a function prop to handle something in my previous version, figure out if that is needed anymore */}
-            <FinanceRow finance={finance} />
-            {/* <button onClick={() => {}}>X</button> */}
+            <FinanceRow
+              finance={finance}
+              transactions={transactions}
+              type={type}
+              handleDelete={handleDelete}
+              handleActualDifference={handleActualDifference}
+            />
           </div>
-      )}
+        )}
+      </div>
 
-      <button onClick={() => {}}>+</button>
+      <button onClick={handleAddFinance}>+</button>
     </section>
   )
 }
