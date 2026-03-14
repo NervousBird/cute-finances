@@ -2,8 +2,12 @@ import { useOutletContext } from "react-router"
 import { useState, useEffect } from "react"
 import { updateFinance } from "firebase/firebaseCalls"
 import type { Finance, FinanceObject } from "../../types/finances"
-import { getNextDate, isDateBetween } from "../../utils/datecalculations"
 import { calculateActualValue } from "~/utils/financecalculations"
+
+type OutletContext = {
+  user: any
+  handleDataLoading: (type: string, finance: Finance) => {}
+}
 
 type Props = {
   finance: Finance
@@ -14,7 +18,7 @@ type Props = {
 }
 
 export default function FinanceRow({ finance, transactions, type, handleDelete, handleActualDifference }: Props) {
-  const { user, handleDataLoading } = useOutletContext()
+  const { user, handleDataLoading }: OutletContext = useOutletContext()
   const [warning, setWarning] = useState(false)
   const [financeData, setFinanceData] = useState(finance) // maybe make a new type for "string" so I can make the amount look correct?
 
@@ -42,11 +46,9 @@ export default function FinanceRow({ finance, transactions, type, handleDelete, 
       const actual = calculateActualValue(finance, transactions)
       if(type === "Expenses") {
         const difference = finance.amount - actual
-        console.log("minus", difference)
         setFinanceData((prev) => ({...prev, actual: actual, difference: difference}))
       } else {
         const difference = actual - finance.amount
-        console.log("add", difference)
         setFinanceData((prev) => ({...prev, actual: actual, difference: difference}))
       }
     }
@@ -87,7 +89,7 @@ export default function FinanceRow({ finance, transactions, type, handleDelete, 
         <option value="bi-monthly">fortmonthly</option>
         <option value="bi-yearly">bi-yearly</option>
         <option value="yearly">yearly</option>
-      </select>financerow
+      </select>
       <input
         className="date row-input"
         name="date"

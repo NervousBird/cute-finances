@@ -90,6 +90,21 @@ export default function Home() {
     }
   }
 
+  // Try this to trigger a reload??
+  function updateDate(type: string) {
+    switch(type) {
+      case "incomes":
+        loadIncomes()
+        break
+      case "expenses":
+        loadExpense()
+        break
+      case "savings":
+        loadSaving()
+        break
+    }
+  }
+
   async function loadIncome(finance: FinanceObject) {
     console.log("load income")
     const income = await getUserFinance(user.uid, "incomes", finance.uid)
@@ -207,7 +222,7 @@ export default function Home() {
         />
         <button onClick={handleChangeMonth} name="forward"><i className="bi bi-caret-right-fill" /></button>
       </div>
-      <Outlet context={{user, dateRange, incomesData, expensesData, savingsData, transactionsData, handleDataLoading}} />
+      <Outlet context={{user, dateRange, incomesData, expensesData, savingsData, transactionsData, handleDataLoading, updateDate}} />
     </main>
   )
 }

@@ -6,27 +6,32 @@ import { getUserSettings, addUserSettings, updateUserSettings } from "firebase/f
 import { updateSettings, userSettings } from "~/utils/usersettings"
 import "./styles.css"
 
+//  TODO: Fix this fucking type bs
+type AuthUser = {
+  user: {
+    displayName: string
+    email: string
+    uid: string
+  }
+}
+
 export default function Nav() {
-  const { user } = useAuth()
+  const { user }: AuthUser = useAuth()
 
   async function getSettings() {
     const settings = await getUserSettings(user.uid)
-    console.log(settings)
     if(Object.keys(settings).length !== 0) {
       updateSettings(settings)
       updateUserSettings(user.uid, settings.id, settings)
-      console.log(userSettings)
     } else {
-      console.log("create user settings")
       const id = await addUserSettings(user.uid, userSettings)
       updateSettings(settings)
-      console.log(userSettings)
     }
   }
 
   useEffect(() => {
-    console.log("user", user)
     if(user) {
+      console.log(user)
       getSettings()
     }
   }, [user])

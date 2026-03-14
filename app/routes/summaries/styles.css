@@ -1,0 +1,175 @@
+
+
+.summaries-savings-container {
+  display: grid;
+  /* grid-template-columns: repeat(2, 1fr); */
+  grid-template-columns: 2fr auto;
+  justify-content: center;
+  align-items: center;
+  max-width: fit-content;
+  justify-self: center;
+  gap: 10px;
+  background: var(--color-background4);
+  border-radius: var(--border-element);
+  padding: 10px;
+}
+
+.summaries-savings-container h3 {
+  grid-column-start: 1;
+  grid-column-end: span 4;
+}
+
+.add-goal-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  max-width: fit-content;
+  background: var(--color-background4-light);
+  border-radius: var(--border-element);
+  padding: 10px;
+}
+
+.add-goal-container button,
+.add-goal-container h4 {
+  grid-column-start: 1;
+  grid-column-end: span 4;
+}
+
+.add-goal-container button {
+  max-width: fit-content;
+  justify-self: center;
+  font-size: calc(var(--font-size) * 1.2);
+  background: var(--color-button3);
+  padding: 5px;
+  margin: 5px;
+}
+
+.saving-target-stats-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+  align-items: center;
+  background: var(--color-background4-light);
+  border-radius: var(--border-element);
+  padding: 10px;
+}
+
+.saving-target-stats-container h4 {
+  text-align: left;
+}
+
+.saving-target-stats-container p {
+  text-align: right;
+}
+
+.saving-target-selector {
+  grid-column-start: 1;
+  grid-column-end: span 4;
+}
+
+.saving-target-selector select {
+  padding: 5px;
+  font-size: calc(var(--font-size) * 1.1);
+}
+
+.delete-saving-goal {
+  background: var(--color-button1);
+  grid-column-start: 1;
+  grid-column-end: span 4;
+}
+
+.delete-saving-goal:hover {
+  background: var(--color-button1-dark);
+}
+
+.summaries-piechart-container {
+  display: flex;
+  justify-content: center;
+  justify-self: center;
+  gap: calc(var(--font-size) * 5);
+  background: var(--color-background4);
+  margin: calc(var(--font-size) * 2);
+  padding: calc(var(--font-size) * 2);
+  border-radius: var(--border-element);
+  width: fit-content;
+}
+
+.piechart {
+  display: grid;
+}
+
+.piechart li {
+  display: grid;
+  place-items: center;
+
+  grid-row: 1;
+  grid-column: 1;
+
+  --radius: 15vmin;
+
+  width: calc(var(--radius) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  /*  TODO: learn wtf the maths is doing here: */
+
+  --accum: attr(data-accumulator type(<number>));
+  --weighing: calc(attr(data-percentage type(<number>)) / 100);
+  --percentage: calc(attr(data-percentage type(<number>)) * 1%);
+  --offset: calc(360deg * var(--accum) / 100);
+
+  --theta: calc((360deg * var(--weighing)) / 2 + var(--offset) - 90deg);
+  --gap: 2rem;
+
+  --pos-x: calc(cos(var(--theta)) * (var(--radius) + var(--gap)));
+  --pos-y: calc(sin(var(--theta)) * (var(--radius) + var(--gap)));
+
+  --bg-color: attr(data-color type(<color>));
+
+  background: conic-gradient(
+    from var(--offset),
+    var(--bg-color) 0% var(--percentage),
+    transparent var(--percentage) 100%
+  );
+}
+
+.piechart li::after {
+  content: attr(data-percentage) "%";
+}
+
+.piechart li::after,
+strong {
+  grid-row: 1;
+  grid-column: 1;
+
+  transform: translateX(var(--pos-x)) translateY(var(--pos-y));
+}
+
+.piechart li::after {
+  --pos-y: calc(sin(var(--theta)) * (var(--radius) + var(--gap)) + 1lh);
+}
+
+.piechart-container {
+  gap: 5lh;
+  display: grid;
+  place-items: center;
+  margin: calc(var(--font-size) * 3);
+  align-items: center;
+}
+
+.piechart-missing {
+  align-self: center;
+  justify-self: center;
+}
+
+ul {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+li {
+  list-style: none;
+}

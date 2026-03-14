@@ -26,7 +26,7 @@ const frequencyArray = [
 ]
 
 function ReccuringForm({ incomes, expenses, savings }: Props) {
-  const { user, handleDataLoading } = useOutletContext()
+  const { user, handleDataLoading, updateDate } = useOutletContext()
   const [formData, setFormData] = useState(defaultForm)
   const [formWarning, setFormWarning] = useState({ state: false, message: '' })
   const [hidden, setHidden] = useState(true)
@@ -121,6 +121,8 @@ function ReccuringForm({ incomes, expenses, savings }: Props) {
     //   tempArray.push(tempFinance)
     //   setSortedFinances(tempArray)
     // }
+    console.log(type)
+    updateDate(type)
   }
 
   async function addToDatabase(data: FinanceObject[]) {

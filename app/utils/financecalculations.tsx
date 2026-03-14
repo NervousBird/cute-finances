@@ -13,5 +13,5 @@ export function calculateActualValue(finance: FinanceObject, transactions: Finan
     const result = transactionsArray.reduce((a, b) => a + b)
     return result
   }
-  return 0
+  return finance.amount
 }

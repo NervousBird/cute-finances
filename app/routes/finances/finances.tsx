@@ -1,15 +1,25 @@
 import { useState, useEffect, useMemo, useRef } from "react"
 import { useOutletContext } from "react-router"
+import { isDateBetween } from "../../utils/datecalculations"
+import { calculateActualValue } from "../../utils/financecalculations"
 import FinanceComponent from "./financecomponent"
 import TransactionComponent from "./transactioncomponent"
 import ReccuringForm from "./recurringfinance"
 import type { FinanceObject, Finance } from "../../types/finances"
-import { isDateBetween } from "../../utils/datecalculations"
-import { calculateActualValue } from "../../utils/financecalculations"
+import type { DateRange } from "../../types/finances"
 import "./styles.css"
 
+type OutletContext = {
+  user: any
+  dateRange: DateRange
+  incomesData: Finance[]
+  expensesData: Finance[]
+  savingsData: Finance[]
+  transactionsData: Finance[]
+}
+
 export default function Finances() {
-  const { user, dateRange, incomesData, expensesData, savingsData, transactionsData } = useOutletContext()
+  const { user, dateRange, incomesData, expensesData, savingsData, transactionsData }: OutletContext = useOutletContext()
 
   const incomes = useMemo((): Finance[] => {
     if(incomesData && transactionsData) {

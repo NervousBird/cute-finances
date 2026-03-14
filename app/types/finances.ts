@@ -18,3 +18,17 @@ export interface Finance extends FinanceObject {
   actual: number
   difference: number
 }
+
+export interface SavingGoal extends SavingGoalObject {
+  id: string
+}
+
+export interface SavingGoalObject {
+  type: string
+  amount: number
+  adding: number
+  target: number
+  frequency: string
+  startDate: string
+  endDate: string
+}
