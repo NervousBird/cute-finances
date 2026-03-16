@@ -3,8 +3,9 @@ import { useOutletContext } from "react-router"
 import { calculateActualValue } from "../../utils/financecalculations"
 import type { DateRange, Finance, FinanceObject } from "~/types/finances"
 import PieGraphs from "./piegraphs"
-import "./styles.css"
 import SavingGoals from "./savinggoals"
+import FinanceNotes from "./financenotes"
+import "./styles.css"
 
 type OutletContext = {
   user: any
@@ -97,25 +98,13 @@ export default function Summaries() {
     return [] as Finance[]
   }, [transactionsData])
 
-  /*  TODO:
-  *  - calculate all actual values (can do this by copying the finance object useMemo items)
-  *  - organise items by { type, total, amountofitems, savings/expense }
-  *  - calculate percentage and then create the array for the pie chart { percentage, accum, color, name }
-  *  - Set current amounts for bank accounts and savings**
-  */
-
   return (
     <section>
-      <h2>This is the Summaries Area</h2>
-
+      <h2>Saving Goals and Summaries</h2>
       <SavingGoals user={user} dateRange={dateRange} savings={savings} />
-
-      <p>Will need a table, listing totals for; expecteds, actuals, differences.</p>
-      <section className="summaries-importantnotes-container">
-        <h3>Important Notes</h3>
-      </section>
-
+      <FinanceNotes user={user} dateRange={dateRange} incomes={incomes} expenses={expenses} savings={savings} transactions={transactions} />
       <PieGraphs user={user} dateRange={dateRange} incomes={incomes} expenses={expenses} savings={savings} transactions={transactions} />
+
       <p>Maybe some other things I can't think of right now.</p>
     </section>
   )

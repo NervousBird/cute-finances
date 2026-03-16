@@ -1,8 +1,46 @@
 
+.summaries-important-notes-container {
+  background: var(--color-background4);
+  border-radius: var(--border-element);
+  max-width: fit-content;
+  justify-self: center;
+  padding: 10px;
+  margin: 30px;
+}
+
+.notes-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
+  gap: 10px;
+}
+
+.notes-container h3 {
+  grid-column-start: 1;
+  grid-column-end: span 3;
+}
+
+.highest-finance-container {
+
+}
+
+.finance-stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-background4-light);
+  border-radius: var(--border-element);
+  margin: 10px;
+}
+
+.finance-stat-item h5,
+.finance-stat-item p {
+ margin: 0;
+ padding: 5px;
+}
 
 .summaries-savings-container {
   display: grid;
-  /* grid-template-columns: repeat(2, 1fr); */
   grid-template-columns: 2fr auto;
   justify-content: center;
   align-items: center;
@@ -83,6 +121,8 @@
 .delete-saving-goal:hover {
   background: var(--color-button1-dark);
 }
+
+
 
 .summaries-piechart-container {
   display: flex;

@@ -26,7 +26,7 @@ const frequencyArray = [
 
 export default function SavingGoals({ user, dateRange, savings }: Props) {
   //  TODO: load ALL the user saving goal items here, and then manage them (that way I can check if they already exist easily)
-  const [warning, setWarning] = useState({ on: false, message: "" })
+  const [formWarning, setFormWarning] = useState({ state: false, message: '' })
   const [goalType, setGoalType] = useState("")
   const [goalId, setGoalId] = useState<string>()
 
@@ -129,6 +129,11 @@ export default function SavingGoals({ user, dateRange, savings }: Props) {
   function deleteSavingGoal() {
     if(goalId) {
       deleteUserSavingGoal(user.uid, goalId)
+    } else {
+      setFormWarning({ state: true, message: "No goal exists to delete." })
+      setTimeout(() => {
+        setFormWarning((prev) => ({...prev, state: false}))
+      }, 5000)
     }
     calculateSavingStatistics(goalType)
   }
@@ -177,7 +182,7 @@ export default function SavingGoals({ user, dateRange, savings }: Props) {
         <input id="saving-goal-endingdate" name="endDate" value={formData.endDate} onChange={handleChange} type="date" />
         <button type="submit">Create</button>
       </form>
-      <div className="warning"></div>
+      {/* <div className="warning"></div> */}
 
       <div className="saving-target-stats-container">
         <div className="saving-target-selector">
@@ -201,6 +206,9 @@ export default function SavingGoals({ user, dateRange, savings }: Props) {
         {savingStatistics.inTime && <p>Yes</p>}
         {!savingStatistics.inTime && <p>No</p>}
         <button className="delete-saving-goal" onClick={deleteSavingGoal}>Delete</button>
+      </div>
+      <div className="goal-warning-popup-container">
+        <div className={formWarning.state ? "goal-warning-container" : "goal-warning-container hidden"}><p>{formWarning.message}</p></div>
       </div>
     </section>
   )

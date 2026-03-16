@@ -108,7 +108,7 @@ export default function PieGraphs({ user, dateRange, incomes, expenses, savings,
 
   useEffect(() => {
     getSpendingPercentages()
-  }, [expenses, savings])
+  }, [expenses, savings, dateRange])
 
   return (
     <section className="summaries-piechart-element">

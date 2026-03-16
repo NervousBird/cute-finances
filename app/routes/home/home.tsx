@@ -202,26 +202,28 @@ export default function Home() {
   return (
     <main className="home-container">
       <Nav user={user} />
-      <h2>{month}</h2>
-      <div className="dates">
-        <button onClick={handleChangeMonth} name="back"><i className="bi bi-caret-left-fill" /></button>
-        <input
-          type='date'
-          id='startDate'
-          name='startDate'
-          value={dateRange.startDate}
-          onChange={handleChange}
-        />
-        <input
-          type='date'
-          id='endDate'
-          name='endDate'
-          min={dateRange.startDate}
-          value={dateRange.endDate}
-          onChange={handleChange}
-        />
-        <button onClick={handleChangeMonth} name="forward"><i className="bi bi-caret-right-fill" /></button>
-      </div>
+      <section className="month-selector-container">
+        <h2>{month}</h2>
+        <div className="dates">
+          <button onClick={handleChangeMonth} name="back"><i className="bi bi-caret-left-fill" /></button>
+          <input
+            type='date'
+            id='startDate'
+            name='startDate'
+            value={dateRange.startDate}
+            onChange={handleChange}
+          />
+          <input
+            type='date'
+            id='endDate'
+            name='endDate'
+            min={dateRange.startDate}
+            value={dateRange.endDate}
+            onChange={handleChange}
+          />
+          <button onClick={handleChangeMonth} name="forward"><i className="bi bi-caret-right-fill" /></button>
+        </div>
+      </section>
       <Outlet context={{user, dateRange, incomesData, expensesData, savingsData, transactionsData, handleDataLoading, updateDate}} />
     </main>
   )
