@@ -231,7 +231,7 @@ export function getNextDate(startDate: string, frequency: string): string {
 
 // Return a single date x amount of days
 function getDateByDays(startDate: string, days: number): string {
-  const { [0]: year, [1]: month, [2]: day } = startDate.split('-')
+  const [year, month, day] = startDate.split('-')
 
   const nextDay = Number(day) + days
   const finalDay = new Date(Number(year), Number(month), 0).getDate()
@@ -251,172 +251,33 @@ function getDateByDays(startDate: string, days: number): string {
 
 // Return a single date by x amount of months
 function getDateByMonths(startDate: string, months: number): string {
-  const { [0]: year, [1]: month, [2]: day } = startDate.split('-')
+  const [year, month, day] = startDate.split('-')
 
   let nextMonth = Number(month) + months
   let nextYear = Number(year)
 
-  // Check if new year
   if (nextMonth > 12) {
     nextMonth = Number(month) + months - 12
     nextYear = Number(year) + 1
   }
 
-  // Check the last day of the months (current month and next month)
   const thisFinalDay = new Date(Number(year), Number(month), 0).getDate()
   const nextFinalDay = new Date(Number(year), Number(nextMonth), 0).getDate()
 
-  // Check if the day is out of range for the new month
   if (Number(day) > nextFinalDay) {
     const date = `${nextYear}-${padDate(nextMonth)}-${padDate(nextFinalDay - 1)}`
     return date
   }
 
-  // Check and return the first day of the next month
   if (day === '01') {
     const date = `${nextYear}-${nextMonth}-${padDate(thisFinalDay)}`
     return date
   }
 
-  // Return corrected next month date
   const date = `${nextYear}-${padDate(nextMonth)}-${padDate(Number(day) - 1)}`
   return date
 }
 
 export function padDate(date: number): string {
   return date.toString().padStart(2, '0')
-}
-
-// =================================================================================================================
-//
-//
-//
-//
-//
-//
-// =================================================================================================================
-
-// JAVASCRIPT DATES are worthless, and I hate them. It's better to handle it all manually, because it's such a
-// joke how poorly they are handled.
-
-// This is to change the months that the user is viewing (the buttons, maybe can just recycle the below checks)
-// export function changeDatesByMonth(dateRange: DateRange2) {
-// }
-
-// This is to get all the needed dates to add to the database (specifically for the add recurring finance form)
-// export function getDatesToAdd(dateRange: DateRange2) {
-// }
-
-interface DateRange2 {
-  startDate: Date
-  endDate: Date
-}
-
-export function getDatesByCycling(
-  dateRange: DateRange2,
-  frequency: string,
-  direction: string,
-): DateRange2 {
-  const amount = direction === 'forward' ? 1 : -1
-  // Get start date:
-  const startDate = getNextDateByMonths(dateRange.startDate, amount)
-  // Get end date:
-  let endDate = getNextDateByMonths(dateRange.endDate, amount)
-
-  if (frequency === 'monthly') {
-    endDate = new Date(endDate.getFullYear(), endDate.getMonth(), 0)
-  }
-
-  return { startDate: startDate, endDate: endDate }
-}
-
-export function getMultipleDatesByDays(
-  dateRange: DateRange2,
-  frequency: number,
-): Date[] {
-  // Setup array to hold dates
-  let currentDate = dateRange.startDate
-  const dateArray = [new Date(dateRange.endDate)]
-
-  // Check to see if more dates are needed
-  while (currentDate < dateRange.endDate) {
-    const nextDate = getNextDateByDays(
-      dateArray[dateArray.length - 1],
-      frequency,
-    )
-    dateArray.push(nextDate)
-
-    currentDate = nextDate
-  }
-
-  // Check if there's been overlap
-  if (dateArray[dateArray.length - 1] > dateRange.endDate) {
-    dateArray.pop()
-  }
-
-  return dateArray
-}
-
-export function getMultipleDatesByMonths(
-  dateRange: DateRange2,
-  frequency: number,
-): Date[] {
-  // Setup array to hold dates
-  let currentDate = dateRange.startDate
-  const dateArray = [new Date(dateRange.startDate)]
-
-  // Check to see if more dates are needed
-  while (currentDate < dateRange.endDate) {
-    // Get next date with function
-    const nextDate = getNextDateByMonths(
-      dateArray[dateArray.length - 1],
-      frequency,
-    )
-
-    const matchedDays = new Date(
-      nextDate.getFullYear(),
-      nextDate.getMonth(),
-      dateRange.startDate.getDate(),
-    )
-    // Check if last day is
-    if (matchedDays.getMonth() === nextDate.getMonth()) {
-      dateArray.push(matchedDays)
-    } else {
-      dateArray.push(nextDate)
-    }
-
-    currentDate = nextDate
-  }
-
-  // Check if there's been overlap
-  if (dateArray[dateArray.length - 1] > dateRange.endDate) {
-    dateArray.pop()
-  }
-
-  return dateArray
-}
-
-export function getNextDateByDays(startDate: Date, amount: number): Date {
-  const newDate = startDate.setDate(startDate.getDate() + amount)
-  return new Date(newDate)
-}
-
-export function getNextDateByMonths(startDate: Date, amount: number): Date {
-  // Set individual values
-  const dd = startDate.getDate()
-  const mm = startDate.getMonth() + amount
-  const yyyy = startDate.getFullYear()
-
-  const newDate = new Date(yyyy, mm, dd)
-  // Check for overflow into next month
-  // (mm % 12 + 12) % 12 handles negative months correctly
-  if (newDate.getMonth() !== ((mm % 12) + 12) % 12) {
-    return new Date(yyyy, mm, 0)
-  }
-  return newDate
-}
-
-export function getNextDateByYears(startDate: Date, amount: number): Date {
-  const newDate = startDate.setDate(startDate.getFullYear() + amount)
-  return new Date(newDate)
 }

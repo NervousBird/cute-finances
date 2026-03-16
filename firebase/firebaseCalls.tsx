@@ -1,6 +1,6 @@
 import { collection, doc, setDoc, addDoc, getDoc, getDocs, deleteDoc, deleteField, updateDoc } from "firebase/firestore"
-import type { FinanceObject } from "~/types/finances"
-import type { User } from "~/types/user"
+import type { FinanceObject, SavingGoal, SavingGoalObject } from "~/types/finances"
+import type { User, UserObject } from "~/types/user"
 
 import { db } from "firebase/firebaseConfig"
 
@@ -100,16 +100,71 @@ export const updateUserSettings = async (uid: string, document: string, data: Us
   }
 }
 
-export const getUserSettings = async (uid: string): Promise<User> => {
+export const getUserSettings = async (uid: string): Promise<User | UserObject> => {
   try {
     const docSnap = await getDocs(collection(db, `finances/${uid}/settings/`))
-    let results = {} as User
+    let results = {} as UserObject
     docSnap.forEach((doc) => {
-      results = {...doc.data(), id: doc.id}
+      results = {...doc.data(), id: doc.id} as User
     })
     return results
   } catch (error) {
     console.error("Error removing document: ", error)
     return {} as User
+  }
+}
+
+export const getUserSavingGoals = async (uid: string): Promise<SavingGoal[]> => {
+  try {
+    const docSnap = await getDocs(collection(db, `finances/${uid}/savinggoals/`))
+    let results = [] as SavingGoal[]
+    docSnap.forEach((doc) => {
+      const data = {...doc.data(), id: doc.id} as SavingGoal
+      results.push(data)
+    })
+    return results
+  } catch (error) {
+    console.error("Error getting documents: ", error)
+    return []
+  }
+}
+
+export const addUserSavingGoal = async (uid: string, data: SavingGoalObject): Promise<string> => {
+  try {
+    const docRef = doc(collection(db, `finances/${uid}/savinggoals`))
+    await setDoc(docRef, {...data, id: docRef.id})
+    console.log(docRef)
+    return docRef.id
+  } catch (error) {
+    console.error("Error adding document: ", error)
+    return "error"
+  }
+}
+
+export const updateUserSavingGoal = async (uid: string, document: string, data: SavingGoalObject) => {
+  try {
+    await setDoc(doc(db, `finances/${uid}/savinggoals`, document), data)
+  } catch (error) {
+    console.error("Error updating document: ", error)
+  }
+}
+
+export const deleteUserSavingGoal = async (uid: string, document: string) => {
+  try {
+    const docRef = doc(db, `finances/${uid}/savinggoals`, document)
+    await updateDoc(docRef, {
+      id: deleteField(),
+      type: deleteField(),
+      frequency: deleteField(),
+      startDate: deleteField(),
+      endDate: deleteField(),
+      amount: deleteField(),
+      adding: deleteField(),
+      target: deleteField(),
+    })
+    await deleteDoc(doc(db, `finances/${uid}/savinggoals`, document))
+    return docRef.id
+  } catch (error) {
+    console.error("Error adding document: ", error)
   }
 }

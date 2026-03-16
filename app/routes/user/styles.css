@@ -38,29 +38,14 @@
   justify-content: center;
   justify-self: center;
   align-items: center;
+  text-align: center;
   height: fit-content;
-  min-width: 100px;
+  min-width: 140px;
   width: fit-content;
+  max-width: fit-content;
   background: var(--color-background4-dark);
   padding: 3px;
   border-radius: var(--border-element);
-}
-
-h3,
-h4 {
-  margin: 0;
-  grid-column-start: 1;
-  grid-column-end: span 2;
-}
-
-input,
-select,
-option {
-  max-width: 100px;
-  padding: 3px;
-  margin: 0;
-  height: calc(var(--font-size) * 2);
-  text-align: center;
 }
 
 .preset-title {

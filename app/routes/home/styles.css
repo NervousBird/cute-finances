@@ -13,6 +13,13 @@
   align-items: center;
 }
 
+.month-selector-container {
+  position: sticky;
+  top: 0;
+  background: var(--color-background-main1);
+  padding: 0 0 20px 0;
+}
+
 .dates input,
 .dates button {
   font-size: calc(var(--font-size) * 1.3);

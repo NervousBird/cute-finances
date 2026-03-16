@@ -1,6 +1,9 @@
 
-export interface User {
+export interface User extends UserObject {
   id: string
+}
+
+export interface UserObject {
   displayName: string
   fontType1: string
   fontType2: string
