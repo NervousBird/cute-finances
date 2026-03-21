@@ -201,7 +201,7 @@ export default function Home() {
 
   return (
     <main className="home-container">
-      <Nav user={user} />
+      <Nav/>
       <section className="month-selector-container">
         <h2>{month}</h2>
         <div className="dates">

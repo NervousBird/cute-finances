@@ -100,10 +100,10 @@ export const updateUserSettings = async (uid: string, document: string, data: Us
   }
 }
 
-export const getUserSettings = async (uid: string): Promise<User | UserObject> => {
+export const getUserSettings = async (uid: string): Promise<User> => {
   try {
     const docSnap = await getDocs(collection(db, `finances/${uid}/settings/`))
-    let results = {} as UserObject
+    let results = {} as User
     docSnap.forEach((doc) => {
       results = {...doc.data(), id: doc.id} as User
     })

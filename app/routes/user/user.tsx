@@ -1,18 +1,28 @@
 import { useState, useEffect } from "react"
 import { useOutletContext } from "react-router"
 import { addUserSettings, updateUserSettings } from "firebase/firebaseCalls"
-import { userSettings, updateSettings } from "~/utils/usersettings"
+import { userSettings, updateSettings, settingsPresets } from "~/utils/usersettings"
 import { changeHexColor } from"~/utils/colorediting"
+import { typefaces } from "~/utils/usersettings"
+import Preset from "./preset"
 import type { User } from "~/types/user"
 import "./styles.css"
 
+type OutletContext = {
+  user: {
+    displayName: string
+    email: string
+    uid: string
+  }
+}
+
 export default function UserPage() {
-  const { user } = useOutletContext()
+  const { user }: OutletContext = useOutletContext()
   const [formData, setFormData] = useState<User>(userSettings)
 
   function updateStyles(key: string, data: string) {
     const light = changeHexColor(data, 10)
-    const dark = changeHexColor(data, 10)
+    const dark = changeHexColor(data, -10)
 
     switch(key) {
       case "fontType1":
@@ -112,6 +122,7 @@ export default function UserPage() {
         document.documentElement.style.setProperty("--color-button4-dark", dark)
         break
     }
+    console.log(formData)
   }
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
@@ -122,213 +133,170 @@ export default function UserPage() {
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    console.log(formData)
     updateSettings(formData)
     if(userSettings.id === "") {
-      console.log("add settings")
       addUserSettings(user.uid, userSettings)
     } else {
-      console.log("update settings")
       updateUserSettings(user.uid, userSettings.id, formData)
     }
   }
 
+  function handlePresetClick(event: React.MouseEvent<HTMLButtonElement>) {
+    const { name } = event.target as HTMLButtonElement
+    setFormData(settingsPresets[Number(name)])
+    updateSettings(settingsPresets[Number(name)])
+  }
+
   useEffect(() => {
-    console.log("update")
-    // auto load and update the formData with the correct info
     setFormData(userSettings)
-    console.log(formData)
   }, [userSettings])
 
   return (
-    <section>
-      {/* {user && <h2>{user.displayName}</h2>} */}
+    <section className="user-container">
       <h3 className="preset-title">Presets</h3>
       <section className="presets-container">
-        <div className="preset">
-          <h4>Preset 1</h4>
-          <div className="preset-colors-container">
-            {"map colors here"}
-          </div>
-          <button>Switch</button>
-        </div>
-        <div className="preset">
-          <h4>Preset 2</h4>
-          <div className="preset-colors-container">
-            {"map colors here"}
-          </div>
-          <button>Switch</button>
-        </div>
-        <div className="preset">
-          <h4>Preset 3</h4>
-          <div className="preset-colors-container">
-            {"map colors here"}
-          </div>
-          <button>Switch</button>
-        </div>
-        <div className="preset">
-          <h4>Preset 4</h4>
-          <div className="preset-colors-container">
-            {"map colors here"}
-          </div>
-          <button>Switch</button>
-        </div>
-        <div className="preset">
-          <h4>Preset 5</h4>
-          <div className="preset-colors-container">
-            {"map colors here"}
-          </div>
-          <button>Switch</button>
-        </div>
-        <div className="preset">
-          <h4>Preset 6</h4>
-          <div className="preset-colors-container">
-            {"map colors here"}
-          </div>
-          <button>Switch</button>
-        </div>
+        <Preset index={"0"} settingsPreset={settingsPresets[0]} handlePresetClick={handlePresetClick}  />
+        <Preset index={"1"} settingsPreset={settingsPresets[1]} handlePresetClick={handlePresetClick}  />
+        <Preset index={"2"} settingsPreset={settingsPresets[2]} handlePresetClick={handlePresetClick}  />
+        <Preset index={"3"} settingsPreset={settingsPresets[3]} handlePresetClick={handlePresetClick}  />
+        <Preset index={"4"} settingsPreset={settingsPresets[4]} handlePresetClick={handlePresetClick}  />
+        <Preset index={"5"} settingsPreset={settingsPresets[5]} handlePresetClick={handlePresetClick}  />
       </section>
       <section>
         <form className="user-settings-form" onSubmit={handleSubmit}>
-          <div className="user-settings-container">
-            <h3>Fonts</h3>
-            <div className="input-container">
-              <label htmlFor="user-font2">Title Font Style:</label>
-              <select
-                id="user-font2"
-                name="fontType2"
-                value={formData.fontType2}
-                onChange={handleChange}
-              >
-                <option value="Montserrat">Montserrat</option>
-                <option value="Sono">Sono</option>
-                <option value="Chango">Chango</option>
-                <option value="Sour Gummy">Sour Gummy</option>
-                <option value="Fira Code">Fira Code</option>
-                <option value="Delius">Delius</option>
-                <option value="Yellowtail">Yellowtail</option>
-              </select>
+          <div className="user-settings-container-double">
+            <div className="user-settings-container">
+              <h3>Fonts</h3>
+              <div className="input-container">
+                <label htmlFor="user-font2">Title Font Style:</label>
+                <select
+                  id="user-font2"
+                  name="fontType2"
+                  value={formData.fontType2}
+                  onChange={handleChange}
+                >
+                  {typefaces && typefaces.map((typeface, idx) => (
+                    <option key={idx} value={typeface}>{typeface}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font1">Standard Font Style:</label>
+                <select
+                  id="user-font1"
+                  name="fontType1"
+                  value={formData.fontType1}
+                  onChange={handleChange}
+                >
+                  {typefaces && typefaces.map((typeface, idx) => (
+                    <option key={idx} value={typeface}>{typeface}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font-color">Color:</label>
+                <input
+                  id="user-font-color"
+                  name="fontColor"
+                  value={formData.fontColor}
+                  type="color"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font-highlight">Highlight:</label>
+                <input
+                  id="user-font-highlight"
+                  name="fontHighlight"
+                  value={formData.fontHighlight}
+                  type="color"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font-size2">Title Size:</label>
+                <input
+                  id="user-font-size2"
+                  name="fontSize2"
+                  value={formData.fontSize2}
+                  type="number"
+                  min="8"
+                  max="20"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font-size1">Font Size:</label>
+                <input
+                  id="user-font-size1"
+                  name="fontSize1"
+                  value={formData.fontSize1}
+                  type="number"
+                  min="8"
+                  max="20"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font-weight2">Title Weight:</label>
+                <input
+                  id="user-font-weight2"
+                  name="fontWeight2"
+                  value={formData.fontWeight2}
+                  type="number"
+                  min="100"
+                  max="900"
+                  step="100"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-font-weight1">Font Weight:</label>
+                <input
+                  id="user-font-weight1"
+                  name="fontWeight1"
+                  value={formData.fontWeight1}
+                  type="number"
+                  min="100"
+                  max="900"
+                  step="100"
+                  onChange={handleChange}
+                />
+              </div>
             </div>
-            <div className="input-container">
-              <label htmlFor="user-font1">Standard Font Style:</label>
-              <select
-                id="user-font1"
-                name="fontType1"
-                value={formData.fontType1}
-                onChange={handleChange}
-              >
-                <option value="Montserrat">Montserrat</option>
-                <option value="Sono">Sono</option>
-                <option value="Chango">Chango</option>
-                <option value="Sour Gummy">Sour Gummy</option>
-                <option value="Fira Code">Fira Code</option>
-                <option value="Delius">Delius</option>
-                <option value="Yellowtail">Yellowtail</option>
-              </select>
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-font-color">Color:</label>
-              <input
-                id="user-font-color"
-                name="fontColor"
-                value={formData.fontColor}
-                type="color"
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-font-highlight">Highlight:</label>
-              <input
-                id="user-font-highlight"
-                name="fontHighlight"
-                value={formData.fontHighlight}
-                type="color"
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-font-size2">Title Size:</label>
-              <input
-                id="user-font-size2"
-                name="fontSize2"
-                value={formData.fontSize2}
-                type="number"
-                min="8"
-                max="20"
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-font-size1">Font Size:</label>
-              <input
-                id="user-font-size1"
-                name="fontSize1"
-                value={formData.fontSize1}
-                type="number"
-                min="8"
-                max="20"
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-font-weight2">Title Weight:</label>
-              <input
-                id="user-font-weight2"
-                name="fontWeight2"
-                value={formData.fontWeight2}
-                type="number"
-                min="100"
-                max="900"
-                step="100"
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-font-weight1">Font Weight:</label>
-              <input
-                id="user-font-weight1"
-                name="fontWeight1"
-                value={formData.fontWeight1}
-                type="number"
-                min="100"
-                max="900"
-                step="100"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-          <div className="user-settings-container">
-            <h3>Elements</h3>
-            <div className="input-container">
-              <label htmlFor="user-border-button">Button Roundness:</label>
-              <input
-                id="user-border-button"
-                name="button"
-                value={formData.button}
-                type="number"
-                min="0"
-                max="100"
-                onChange={handleChange}
-              />
-            </div>
-            <div className="input-container">
-              <label htmlFor="user-border-element">Element Roundness:</label>
-              <input
-                id="user-border-element"
-                name="element"
-                value={formData.element}
-                type="number"
-                min="0"
-                max="100"
-                onChange={handleChange}
-              />
+            <div className="user-settings-container">
+              <h3>Elements</h3>
+              <div className="input-container">
+                <label htmlFor="user-border-button">Button Roundness:</label>
+                <input
+                  id="user-border-button"
+                  name="button"
+                  value={formData.button}
+                  type="number"
+                  min="0"
+                  max="100"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="input-container">
+                <label htmlFor="user-border-element">Element Roundness:</label>
+                <input
+                  id="user-border-element"
+                  name="element"
+                  value={formData.element}
+                  type="number"
+                  min="0"
+                  max="100"
+                  onChange={handleChange}
+                />
+              </div>
             </div>
           </div>
           <div className="user-settings-container colors">
             <h3>Colors</h3>
             <h4>Background</h4>
             <div className="input-container">
-              <label htmlFor="user-color-background2">Color 1:</label>
+              <label htmlFor="user-color-background2">Background:</label>
               <input
                 id="user-color-background2"
                 name="backgroundMain1"
@@ -338,7 +306,7 @@ export default function UserPage() {
               />
             </div>
             <div className="input-container">
-              <label htmlFor="user-color-background1">Color 2:</label>
+              <label htmlFor="user-color-background1">Element Background:</label>
               <input
                 id="user-color-background1"
                 name="backgroundMain2"
@@ -471,8 +439,12 @@ export default function UserPage() {
               />
             </div>
           </div>
-          <button type="submit">Save</button>
+          <div className="button-container">
+            <button type="submit">Save</button>
+          </div>
         </form>
+        <section className="user-preview-container">
+        </section>
       </section>
     </section>
   )

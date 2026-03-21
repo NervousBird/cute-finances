@@ -1,5 +1,4 @@
 import type { Route } from "./+types/welcome";
-import type { User } from "~/types/user"
 import { Link } from "react-router";
 import { useEffect } from "react"
 import SignUp from "../components/signup";
@@ -17,8 +16,6 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-//  NOTE: load session storage or something for user data??
-
 export default function Welcome() {
   const { user } = useAuth()
 
@@ -32,7 +29,7 @@ export default function Welcome() {
     } else {
       console.log("create user settings")
       const id = await addUserSettings(user.uid, userSettings)
-      updateSettings(settings)
+      updateSettings({...settings, id: id})
       console.log(userSettings)
     }
   }
@@ -50,14 +47,15 @@ export default function Welcome() {
       {!user &&
         <div>
           <SignIn />
+          <hr/>
           <SignUp />
         </div>
       }
       {user &&
         <div className="welcome-home-logout">
           <h2>Welcome {user.displayName}</h2>
+          <Link className="link-home" to="/home">Go To Home</Link>
           <Logout />
-          <Link to="/home">Home</Link>
         </div>
       }
     </main>

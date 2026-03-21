@@ -35,21 +35,15 @@ export default function SignIn() {
   }
 
   return (
-    <div>
-      <h2>SignIn</h2>
-      <p>{user.name}</p>
-      <p>{user.email}</p>
-      <p>{user.uid}</p>
-      <p>{loginErrors.code}</p>
-      <p>{loginErrors.message}</p>
-
-      <form onSubmit={handleLogin}>
+    <section className="signin-container">
+      <h2 className="signin-title">SignIn</h2>
+      <form className="signin-form" onSubmit={handleLogin}>
         <label htmlFor="signin-email">Email:</label>
         <input id="signin-email" name="email" value={loginInfo.email} type="email" onChange={handleChange} />
         <label htmlFor="signin-password">Password:</label>
         <input id="signin-password" name="password" value={loginInfo.password} type="password" onChange={handleChange}/>
         <button type="submit">Login</button>
       </form>
-    </div>
+    </section>
   )
 }

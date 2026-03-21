@@ -194,15 +194,15 @@ export default function SavingGoals({ user, dateRange, savings }: Props) {
             )}
           </select>
         </div>
-        <h4>Current amount:</h4>
+        <label>Current:</label>
         <p>{savingStatistics.amount}</p>
-        <h4>Target Amount:</h4>
+        <label>Target:</label>
         <p>{savingStatistics.target}</p>
-        <h4>Target Date:</h4>
+        <label>Target Date:</label>
         <p>{(new Date(savingStatistics.endDate)).toDateString()}</p>
-        <h4>Target Reached By:</h4>
+        <label>Reached By:</label>
         <p>{(new Date(savingStatistics.reachedDate)).toDateString()}</p>
-        <h4>Target Met in Time?</h4>
+        <label>Met in Time?</label>
         {savingStatistics.inTime && <p>Yes</p>}
         {!savingStatistics.inTime && <p>No</p>}
         <button className="delete-saving-goal" onClick={deleteSavingGoal}>Delete</button>

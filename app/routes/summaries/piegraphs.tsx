@@ -115,6 +115,7 @@ export default function PieGraphs({ user, dateRange, incomes, expenses, savings,
       <h3>Spending Totals</h3>
       <div className="summaries-piechart-container">
         <figure className="piechart-container">
+          <h4 className="piechart-title">Yearly</h4>
           <ul className="piechart">
             {pieGraph && pieGraph.map((item, index) => (
               <li key={index} data-percentage={item.percentage} data-accumulator={item.accum} data-color={item.color}>
@@ -124,6 +125,7 @@ export default function PieGraphs({ user, dateRange, incomes, expenses, savings,
           </ul>
         </figure>
         {pieGraphMonthly && pieGraphMonthly.length > 0 && <figure className="piechart-container">
+          <h4>Monthly</h4>
           <ul className="piechart">
             {pieGraphMonthly.map((item, index) => (
               <li key={index} data-percentage={item.percentage} data-accumulator={item.accum} data-color={item.color}>

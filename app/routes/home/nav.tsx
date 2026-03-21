@@ -39,6 +39,7 @@ export default function Nav() {
   return (
     <nav>
       <div className="nav-favicon-container">
+        <img src="/public/pigeon_01.png" />
         <Link to="/">Welcome Page</Link>
       </div>
       <div className="nav-links-container">
