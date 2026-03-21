@@ -12,7 +12,8 @@
 }
 
 .topbar button {
-  width: 200px;
+  width: fit-content;
+  min-width: 200px;
   border-radius: var(--border-button);
 }
 
@@ -129,6 +130,12 @@ h3 {
   width: 100%;
 }
 
+.transaction-row-form:hover,
+.finance-row-form:hover {
+  background: rgba(255,255,255,.3);
+  border-radius: var(--border-element);
+}
+
 .transaction-row-form {
   display: grid;
   grid-template-columns: repeat(4, 1fr) 1.5fr auto;
@@ -148,12 +155,6 @@ h3 {
 
 .row-input {
   outline: none;
-}
-
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 
 .amount,
@@ -277,6 +278,16 @@ input::-webkit-inner-spin-button {
   width: auto;
   align-self: center;
   border-radius: var(--border-button);
+}
+
+.recurring-button-container button {
+  font-size: calc(var(--font-size) * 1.1);
+  padding: 5px 10px;
+  background: var(--color-button3);
+}
+
+.recurring-button-container button {
+  background: var(--color-button3-dark);
 }
 
 .recurring-button:focus {

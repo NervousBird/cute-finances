@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react"
+import { useMemo } from "react"
 import { useOutletContext } from "react-router"
 import { isDateBetween } from "../../utils/datecalculations"
 import { calculateActualValue } from "../../utils/financecalculations"
@@ -10,7 +10,11 @@ import type { DateRange } from "../../types/finances"
 import "./styles.css"
 
 type OutletContext = {
-  user: any
+  user: {
+    displayName: string
+    email: string
+    uid: string
+  }
   dateRange: DateRange
   incomesData: Finance[]
   expensesData: Finance[]
@@ -19,7 +23,7 @@ type OutletContext = {
 }
 
 export default function Finances() {
-  const { user, dateRange, incomesData, expensesData, savingsData, transactionsData }: OutletContext = useOutletContext()
+  const { dateRange, incomesData, expensesData, savingsData, transactionsData }: OutletContext = useOutletContext()
 
   const incomes = useMemo((): Finance[] => {
     if(incomesData && transactionsData) {

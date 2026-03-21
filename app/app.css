@@ -1,75 +1,73 @@
 @import url('https://fonts.googleapis.com/css2?family=Chango&family=Delius&family=Fira+Code:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sono:wght,MONO@200..800,1&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Yellowtail&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink:wght@100..900&family=Bungee&family=Cinzel:wght@400..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Orbitron:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Shadows+Into+Light&family=Smooch+Sans:wght@100..900&display=swap');
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
 
 
 :root {
-  color: white;
-  background: black;
+  --font-main: "Delius";
+  --font-title: "Sour Gummy";
 
-  --font-main: "Montserrat";
-  --font-title: "Montserrat";
-
-  --font-size: 12px;
-  --font-title-size: 14px;
-  --font-main-weight: 500;
+  --font-size: 14px;
+  --font-title-size: 16px;
+  --font-main-weight: 600;
   --font-title-weight: 700;
 
-  --border-button: 10px;
+  --border-button: 20px;
   --border-element: 10px;
 
-  --color-font: #232222;
-  --color-font-highlight: #ff222222;
+  --color-font: #0f0500;
+  --color-font-highlight: #ff5ce9;
 
-  --color-background-main1: #eeeeff;
-  --color-background-main2: #ccccee;
+  --color-background-main1: #e6ecef;
+  --color-background-main2: #e3c8e5;
 
-  --color-background1: #a55;
-  --color-background1-light: #a66;
-  --color-background1-dark: #a44;
+  --color-background1: #a5bee4;
+  --color-background1-light: #afc8ee;
+  --color-background1-dark: #9bb4da;
 
-  --color-background2: #4a4;
-  --color-background2-light: #5a5;
-  --color-background2-dark: #3a3;
+  --color-background2: #afade1;
+  --color-background2-light: #b9b7eb;
+  --color-background2-dark: #a5a3d7;
 
-  --color-background3: #8b8;
-  --color-background3-light: #9c9;
-  --color-background3-dark: #696;
+  --color-background3: #d9c4c4;
+  --color-background3-light: #e3cece;
+  --color-background3-dark: #cfbaba;
 
-  --color-background4: #666;
-  --color-background4-light: #666;
-  --color-background4-dark: #555;
+  --color-background4: #c6c6dd;
+  --color-background4-light: #d0d0e7;
+  --color-background4-dark: #bcbcd3;
 
-  --color-color1: #aa5555;
-  --color-color1-light: #a66;
-  --color-color1-dark: #a44;
+  --color-color1: #ff9e9e;
+  --color-color1-light: #ffa8a8;
+  --color-color1-dark: #f59494;
 
-  --color-color2: #4a4;
-  --color-color2-light: #5a5;
-  --color-color2-dark: #3a3;
+  --color-color2: #fed795;
+  --color-color2-light: #ffe19f;
+  --color-color2-dark: #f4cd8b;
 
-  --color-color3: #8b8;
-  --color-color3-light: #9c9;
-  --color-color3-dark: #696;
+  --color-color3: #abd694;
+  --color-color3-light: #b5e09e;
+  --color-color3-dark: #a1cc8a;
 
-  --color-color4: #666;
-  --color-color4-light: #666;
-  --color-color4-dark: #555;
+  --color-color4: #9cafe8;
+  --color-color4-light: #a6b9f2;
+  --color-color4-dark: #92a5de;
 
-  --color-button1: #a77;
-  --color-button1-light: #888;
-  --color-button1-dark: #666;
+  --color-button1: #f24a4a;
+  --color-button1-light: #fc5454;
+  --color-button1-dark: #e84040;
 
-  --color-button2: #777;
-  --color-button2-light: #888;
-  --color-button2-dark: #666;
+  --color-button2: #eed86d;
+  --color-button2-light: #f8e277;
+  --color-button2-dark: #e4ce63;
 
-  --color-button3: #777;
-  --color-button3-light: #888;
-  --color-button3-dark: #666;
+  --color-button3: #9fdb85;
+  --color-button3-light: #a9e58f;
+  --color-button3-dark: #95d17b;
 
-  --color-button4: #aaa;
-  --color-button4-light: #bbb;
-  --color-button4-dark: #888;
+  --color-button4: #aeaaf3;
+  --color-button4-light: #b8b4fd;
+  --color-button4-dark: #a4a0e9;
 
   background: var(--color-background-main1);
 }
@@ -82,10 +80,14 @@ body {
   margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6, label {
+h1, h2, h3, h4, h5, h6 {
   font-size: var(--font-title-size);
   font-family: var(--font-title);
   font-weight: var(--font-title-weight) !important;
+}
+
+label {
+  font-size: calc(var(--font-size) * 1.1);
 }
 
 h1 {
@@ -104,7 +106,7 @@ h4 {
   font-size: calc(var(--font-title-size) * 1.3);
 }
 
-h5, label {
+h5 {
   font-size: calc(var(--font-title-size) * 1.1);
 }
 
@@ -113,7 +115,7 @@ h6 {
 }
 
 a {
-  color: white;
+  color: var(--color-font);
 }
 
 button,
@@ -135,6 +137,16 @@ select {
   min-width: fit-content;
 }
 
+input,
+select,
+option {
+  max-width: 100px;
+  padding: 3px;
+  margin: 0;
+  height: calc(var(--font-size) * 2);
+  text-align: center;
+}
+
 input[type="date"] {
   min-width: fit-content;
 }
@@ -146,22 +158,27 @@ h4 {
   grid-column-end: span 2;
 }
 
-input,
-select,
-option {
-  max-width: 100px;
-  padding: 3px;
-  margin: 0;
-  height: calc(var(--font-size) * 2);
-  text-align: center;
-}
-
 button:hover {
   color: var(--color-font-highlight);
+  background: var(--color-background4);
   cursor: pointer;
   transition: all .2s ease;
 }
 
-.welcome-container {
-  text-align: center;
+hr {
+  color: var(--color-background-main2);
+  font-size: calc(var(--font-size) * 2);
+  border: 1px solid var(--color-background-main2);
 }
+
+img {
+  height: 80px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+

@@ -80,25 +80,25 @@ export default function FinanceNotes({ user, dateRange, incomes, expenses, savin
           <h4>Lifetime</h4>
           {highestFinances &&
             <div className="finance-stat-item">
-              <h5>{highestFinances.incomes.name}</h5>
+              <h5>{highestFinances.incomes.name}:</h5>
               <p>{highestFinances.incomes.actual}</p>
             </div>
           }
           {highestFinances &&
             <div className="finance-stat-item">
-              <h5>{highestFinances.expenses.name}</h5>
+              <h5>{highestFinances.expenses.name}:</h5>
               <p>{highestFinances.expenses.actual}</p>
             </div>
           }
           {highestFinances &&
             <div className="finance-stat-item">
-              <h5>{highestFinances.savings.name}</h5>
+              <h5>{highestFinances.savings.name}:</h5>
               <p>{highestFinances.savings.actual}</p>
             </div>
           }
           {highestFinances &&
             <div className="finance-stat-item">
-              <h5>{highestFinances.transactions.name}</h5>
+              <h5>{highestFinances.transactions.name}:</h5>
               <p>{highestFinances.transactions.amount}</p>
             </div>
           }
@@ -107,25 +107,25 @@ export default function FinanceNotes({ user, dateRange, incomes, expenses, savin
           <h4>Monthly</h4>
           {highestMonthlyFinances &&
             <div className="finance-stat-item">
-              <h5>{highestMonthlyFinances.incomes.name}</h5>
+              <h5>{highestMonthlyFinances.incomes.name}:</h5>
               <p>{highestMonthlyFinances.incomes.actual}</p>
             </div>
           }
           {highestMonthlyFinances &&
             <div className="finance-stat-item">
-              <h5>{highestMonthlyFinances.expenses.name}</h5>
+              <h5>{highestMonthlyFinances.expenses.name}:</h5>
               <p>{highestMonthlyFinances.expenses.actual}</p>
             </div>
           }
           {highestMonthlyFinances &&
             <div className="finance-stat-item">
-              <h5>{highestMonthlyFinances.savings.name}</h5>
+              <h5>{highestMonthlyFinances.savings.name}:</h5>
               <p>{highestMonthlyFinances.savings.actual}</p>
             </div>
           }
           {highestMonthlyFinances &&
             <div className="finance-stat-item">
-              <h5>{highestMonthlyFinances.transactions.name}</h5>
+              <h5>{highestMonthlyFinances.transactions.name}:</h5>
               <p>{highestMonthlyFinances.transactions.amount}</p>
             </div>
           }
@@ -134,26 +134,26 @@ export default function FinanceNotes({ user, dateRange, incomes, expenses, savin
           <h4>Income vs Costs</h4>
           {totals &&
             <div className="finance-stat-item">
-              <h5>Incomes</h5>
+              <h5>Incomes:</h5>
               <p>{totals.incomes}</p>
             </div>
           }
           {totals &&
             <div className="finance-stat-item">
-              <h5>Expenses</h5>
+              <h5>Expenses:</h5>
               <p>{totals.expenses}</p>
             </div>
           }
           {totals &&
             <div className="finance-stat-item">
-              <h5>Savings</h5>
+              <h5>Savings:</h5>
               <p>{totals.savings}</p>
             </div>
           }
           {totals &&
             <div className="finance-stat-item">
-              <h5>Current Spending</h5>
-              <p>{totals.incomes - totals.expenses - totals.savings}</p>
+              <h5>Total:</h5>
+              <p>{(totals.incomes - totals.expenses - totals.savings)}</p>
             </div>
           }
         </div>

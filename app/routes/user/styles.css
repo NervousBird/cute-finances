@@ -1,4 +1,7 @@
 
+.user-container {
+  margin-bottom: 6rem;
+}
 
 .user-settings-form {
   display: flex;
@@ -7,6 +10,21 @@
   flex-wrap: wrap;
   align-items: top;
   gap: 20px;
+}
+
+
+.button-container {
+  flex-basis: 100%;
+}
+
+.button-container button {
+  font-size: calc(var(--font-size) * 1.2);
+  background: var(--color-button3);
+  padding: 5px 10px;
+}
+
+.button-container button:hover {
+  background: var(--color-button3-dark);
 }
 
 .user-settings-container {
@@ -48,6 +66,15 @@
   border-radius: var(--border-element);
 }
 
+
+.user-settings-container-double {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  gap: var(--font-size);
+}
+
 .preset-title {
   margin: 30px 0px 10px 0px;
 }
@@ -68,4 +95,20 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.preset-colors-container {
+  display: flex;
+}
+
+.preset h5 {
+  margin: 0;
+}
+.preset p {
+  margin: 0;
+}
+
+.preset-colors-container div {
+  min-width: 10px;
+  min-height: 20px;
 }

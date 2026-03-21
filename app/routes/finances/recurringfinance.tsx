@@ -10,6 +10,12 @@ type Props = {
   savings: FinanceObject[]
 }
 
+type OutletContext = {
+  user: any
+  handleDataLoading: () => {}
+  updateDate: () => {}
+}
+
 const defaultForm = {
   category: "Income",
   name: "",
@@ -26,7 +32,7 @@ const frequencyArray = [
 ]
 
 function ReccuringForm({ incomes, expenses, savings }: Props) {
-  const { user, handleDataLoading, updateDate } = useOutletContext()
+  const { user, handleDataLoading, updateDate }: OutletContext = useOutletContext()
   const [formData, setFormData] = useState(defaultForm)
   const [formWarning, setFormWarning] = useState({ state: false, message: '' })
   const [hidden, setHidden] = useState(true)
@@ -270,7 +276,7 @@ function ReccuringForm({ incomes, expenses, savings }: Props) {
             </span>
             <span className="recurring-button-container">
               <div></div>
-              <button type="submit">Add to Tables</button>
+              <button type="submit">Add</button>
             </span>
           </section>
         </form>

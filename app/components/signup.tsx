@@ -68,24 +68,25 @@ export default function SignUp() {
   }
 
   return (
-    <div>
+    <section className="signup-container">
       <h2>SignUp</h2>
-      <p>{loginErrors.code}</p>
-      <p>{loginErrors.message}</p>
-
-      <form onSubmit={handleSubmit}>
+      <form className="signup-form" onSubmit={handleSubmit}>
         <label htmlFor="signup-username">Display Name:</label>
         <input id="signup-username" name="name" value={loginInfo.name} onChange={handleChange} />
-        <label htmlFor="email1">Email:</label>
-        <input name="email1" value={loginInfo.email1} type="email" onChange={handleChange} />
-        <label htmlFor="email2">Email:</label>
-        <input name="email2" value={loginInfo.email2} type="email" onChange={handleChange} />
-        <label htmlFor="password1">Password:</label>
-        <input name="password1" value={loginInfo.password1} type="password" onChange={handleChange}/>
-        <label htmlFor="password2">Password:</label>
-        <input name="password2" value={loginInfo.password2} type="password" onChange={handleChange}/>
-        <button type="submit">Login</button>
+        <div className="input-container">
+          <label htmlFor="email1">Email:</label>
+          <label htmlFor="email2">Email:</label>
+          <input name="email1" value={loginInfo.email1} type="email" onChange={handleChange} />
+          <input name="email2" value={loginInfo.email2} type="email" onChange={handleChange} />
+        </div>
+        <div className="input-container">
+          <label htmlFor="password1">Password:</label>
+          <label htmlFor="password2">Password:</label>
+          <input name="password1" value={loginInfo.password1} type="password" onChange={handleChange}/>
+          <input name="password2" value={loginInfo.password2} type="password" onChange={handleChange}/>
+        </div>
+        <button type="submit">Sign Up</button>
       </form>
-    </div>
+    </section>
   )
 }

@@ -5,7 +5,11 @@ import { addFinance, removeFinance } from "firebase/firebaseCalls"
 import type { FinanceObject, Finance } from "../../types/finances"
 
 type OutletContext = {
-  user: any
+  user: {
+    displayName: string
+    email: string
+    uid: string
+  }
 }
 
 type Props = {

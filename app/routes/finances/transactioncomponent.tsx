@@ -4,6 +4,14 @@ import TransactionRow from './transactionrow'
 import { addFinance, removeFinance } from "firebase/firebaseCalls"
 import type { FinanceObject } from "../../types/finances"
 
+type OutletContext = {
+  user: {
+    displayName: string
+    email: string
+    uid: string
+  }
+}
+
 type Props = {
   type: string,
   dates: { startDate: string, endDate: string}
@@ -14,7 +22,7 @@ type Props = {
 }
 
 export default function TransactionComponent({ type, incomes, expenses, savings, dates, transactions }: Props) {
-  const { user } = useOutletContext()
+  const { user }: OutletContext = useOutletContext()
   const [hidden, setHidden] = useState(false)
   const [sortedTransactions, setSortedTransactions] = useState<FinanceObject[]>(transactions)
   const [filterToggle, setFilterToggle] = useState(true)

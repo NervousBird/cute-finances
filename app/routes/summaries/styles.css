@@ -1,6 +1,6 @@
 
 .summaries-important-notes-container {
-  background: var(--color-background4);
+  background: var(--color-background2);
   border-radius: var(--border-element);
   max-width: fit-content;
   justify-self: center;
@@ -43,11 +43,11 @@
   display: grid;
   grid-template-columns: 2fr auto;
   justify-content: center;
-  align-items: center;
+  align-items: top;
   max-width: fit-content;
   justify-self: center;
   gap: 10px;
-  background: var(--color-background4);
+  background: var(--color-background1);
   border-radius: var(--border-element);
   padding: 10px;
 }
@@ -69,6 +69,10 @@
   padding: 10px;
 }
 
+.add-goal-container input[type="number"] {
+  text-align: right;
+}
+
 .add-goal-container button,
 .add-goal-container h4 {
   grid-column-start: 1;
@@ -80,7 +84,7 @@
   justify-self: center;
   font-size: calc(var(--font-size) * 1.2);
   background: var(--color-button3);
-  padding: 5px;
+  padding: 5px 10px;
   margin: 5px;
 }
 
@@ -92,6 +96,9 @@
   background: var(--color-background4-light);
   border-radius: var(--border-element);
   padding: 10px;
+  gap: 10px;
+  height: fit-content;
+  max-height: fit-content;
 }
 
 .saving-target-stats-container h4 {
@@ -100,6 +107,10 @@
 
 .saving-target-stats-container p {
   text-align: right;
+  background: var(--color-background-main2);
+  border-radius: var(--border-element);
+  padding: 5px;
+  margin: 0;
 }
 
 .saving-target-selector {
@@ -113,28 +124,37 @@
 }
 
 .delete-saving-goal {
+  font-size: calc(var(--font-size) * 1.1);
   background: var(--color-button1);
   grid-column-start: 1;
   grid-column-end: span 4;
+  padding: 5px 10px;
+  width: fit-content;
+  justify-self: center;
 }
 
 .delete-saving-goal:hover {
   background: var(--color-button1-dark);
 }
 
-
-
-.summaries-piechart-container {
-  display: flex;
-  justify-content: center;
-  justify-self: center;
-  gap: calc(var(--font-size) * 5);
+.summaries-piechart-element {
   background: var(--color-background4);
   margin: calc(var(--font-size) * 2);
   padding: calc(var(--font-size) * 2);
   border-radius: var(--border-element);
   width: fit-content;
+  justify-self: center;
 }
+
+.summaries-piechart-container {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--font-size) * 5);
+  border-radius: var(--border-element);
+  background: var(--color-background4-light);
+  padding: 10px;
+  padding-bottom: 30px;
+ }
 
 .piechart {
   display: grid;

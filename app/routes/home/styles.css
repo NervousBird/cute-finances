@@ -43,7 +43,8 @@
 nav {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  align-items: baseline;
+  justify-content: center;
+  align-items: center;
   background: var(--color-background1);
 }
 
@@ -61,7 +62,7 @@ nav a:hover {
 .nav-favicon-container {
   display: flex;
   justify-content: left;
-  gap: 2vw;
+  align-items: center;
 }
 
 .nav-links-container {
@@ -81,4 +82,8 @@ nav a:hover {
   margin: 0;
   padding: 5px;
   height: fit-content;
+}
+
+.logout-container {
+  margin-right: 20px;
 }
