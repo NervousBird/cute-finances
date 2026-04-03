@@ -55,13 +55,6 @@ export default function App() {
     </QueryClientProvider>
   )
 }
-// export default function App() {
-//   return (
-//     <AuthProvider>
-//       <Outlet />
-//     </AuthProvider>
-//   )
-// }
 
 export function HydrateFallBack() {
   return (
