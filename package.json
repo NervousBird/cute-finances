@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@dataconnect/generated": "file:src/dataconnect-generated",
+    "@netlify/vite-plugin-react-router": "^4.0.0",
     "@react-router/node": "7.12.0",
     "@react-router/serve": "7.12.0",
     "@tanstack-query-firebase/react": "^2.1.1",

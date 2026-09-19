@@ -65,23 +65,27 @@ export default function Home() {
   }, [user, dateRange])
 
   function handleDataLoading(type: string, finance: Finance) {
-    console.log("handle data loading", type)
     switch(type) {
-      case "Incomes":
+      case "incomes":
+        console.log("handle data loading", type)
         // fix this to load only the needed data?
-        // loadIncome(finance)
-        loadIncomes()
+        loadFinanceItem(finance, "incomes")
+        // loadFinanceItems()
         loadTransaction()
         break
-      case "Expenses":
-        loadExpense()
+      case "expenses":
+        console.log("handle data loading", type)
+        loadFinanceItem(finance, "expenses")
+        // loadExpense()
         loadTransaction()
         break
-      case "Savings":
-        loadSaving()
+      case "savings":
+        console.log("handle data loading", type)
+        loadFinanceItem(finance, "savings")
+        // loadSaving()
         loadTransaction()
         break
-      case "Transactions":
+      case "transactions":
         loadIncomes()
         loadExpense()
         loadSaving()
@@ -105,21 +109,55 @@ export default function Home() {
     }
   }
 
-  async function loadIncome(finance: FinanceObject) {
-    console.log("load income")
-    const income = await getUserFinance(user.uid, "incomes", finance.uid)
-    setIncomes((prev) => (prev.map((item) => {
-      if(item.uid === finance.uid) {
-        return finance
-      } else {
-        return item
-      }
-    })))
-    console.log(income)
+  async function loadFinanceItem(finance: FinanceObject, type: string) {
+    let financeItem: Finance
+    let newFinances: FinanceObject[]
+
+    switch(type) {
+      case "incomes":
+        financeItem = await getUserFinance(user.uid, "incomes", finance.uid) as Finance
+        if(incomes) {
+          newFinances = incomes.map((item) => {
+            if(item.uid === finance.uid) {
+              return financeItem 
+            } else {
+              return item
+            }
+          })
+          setIncomes((prev) => newFinances)
+          break
+        }
+      case "expenses":
+        financeItem = await getUserFinance(user.uid, "expenses", finance.uid) as Finance
+        if(expenses) {
+          newFinances = expenses.map((item) => {
+            if(item.uid === finance.uid) {
+              return financeItem 
+            } else {
+              return item
+            }
+          })
+          setExpenses((prev) => newFinances)
+          break
+        }
+      case "savings":
+        financeItem = await getUserFinance(user.uid, "savings", finance.uid) as Finance
+        setSavings((prev) => prev.map((item) => {
+          if(item.uid === finance.uid) {
+            return financeItem 
+          } else {
+            return item
+          }
+        }))
+        // setSavings((prev) => newFinances)
+        break
+      default:
+        console.log("Type error on loading finance")
+        break
+    }
   }
 
   async function loadIncomes() {
-    console.log("load incomes")
     const incomes = await getUserFinances(user.uid, "incomes") as FinanceObject[]
     if(incomes) {
       setIncomes(incomes)
@@ -127,7 +165,6 @@ export default function Home() {
   }
 
   async function loadExpense() {
-    console.log("load expenses")
     const expenses = await getUserFinances(user.uid, "expenses") as FinanceObject[]
     if(expenses) {
       setExpenses(expenses)
@@ -135,7 +172,6 @@ export default function Home() {
   }
 
   async function loadSaving() {
-    console.log("load savings")
     const savings = await getUserFinances(user.uid, "savings") as FinanceObject[]
     if(savings) {
       setSavings(savings)
@@ -143,7 +179,6 @@ export default function Home() {
   }
 
   async function loadTransaction() {
-    console.log("load transactions")
     const transactions = await getUserFinances(user.uid, "transactions") as FinanceObject[]
     if(transactions) {
       setTransactions(transactions)
@@ -152,6 +187,7 @@ export default function Home() {
 
   const incomesData = useMemo((): FinanceObject[] => {
     if(incomes) {
+      console.log("Memo Incomes Loaded")
       return incomes
     }
     return [] as FinanceObject[]
@@ -159,6 +195,7 @@ export default function Home() {
 
   const expensesData = useMemo((): FinanceObject[] => {
     if(expenses) {
+      console.log("Memo Expenses Loaded")
       return expenses
     }
     return [] as FinanceObject[]
@@ -166,6 +203,7 @@ export default function Home() {
 
   const savingsData = useMemo((): FinanceObject[] => {
     if(savings) {
+      console.log("Memo Savings Loaded")
       return savings
     }
     return [] as FinanceObject[]
